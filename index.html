@@ -95,24 +95,27 @@ nav a:not(.nav-cta):hover{opacity:.6}
  
 /* ---------- VIDEOS ---------- */
 .videos-wrap{background:#241b15;color:#fff}
-.videos-wrap .eyebrow{color:var(--gold-light)}
-.videos-wrap .section-heading>p{color:rgba(255,255,255,.78)}
-.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1.4rem}
+.video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;margin-top:1.6rem}
 .video-card{margin:0}
 .video{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat;overflow:hidden}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video-play{position:absolute;inset:0;width:100%;height:100%;border:0;background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,.05) 55%);cursor:pointer;display:grid;place-items:center;padding:0}
-.video-play i{display:block;width:76px;height:76px;border-radius:50%;background:rgba(247,234,216,.95);position:relative;transition:transform .2s}
-.video-play i:after{content:'';position:absolute;left:30px;top:22px;border-left:22px solid var(--brown);border-top:16px solid transparent;border-bottom:16px solid transparent}
+.video-play i{display:block;width:52px;height:52px;border-radius:50%;background:rgba(247,234,216,.95);position:relative;transition:transform .2s}
+.video-play i:after{content:'';position:absolute;left:20px;top:16px;border-left:15px solid var(--brown);border-top:10px solid transparent;border-bottom:10px solid transparent}
 .video-play:hover i{transform:scale(1.08)}
 .video-card figcaption{padding-top:1rem;font-size:1rem;color:rgba(255,255,255,.88)}
-.video-card figcaption span{display:block;margin-top:.2rem;font:.78rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-.video-more{margin-top:2.4rem}
+.video-card figcaption span{display:block;margin-top:.3rem;font:.81rem/1.35 var(--sans);color:rgba(255,255,255,.76)}
+.video-short{background-size:contain}
+.video-links{display:flex;flex-wrap:wrap;column-gap:.8rem;margin-top:.2rem}
+.recording-list{margin-top:1.6rem;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.25)}
+.recording-list summary{cursor:pointer;padding:.4rem 0;color:#f7ead8;font:700 .88rem/1.4 var(--sans)}
+.recording-list ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem 1.2rem;margin:.5rem 0 0;padding:0;list-style:none}
+.recording-list a{display:block;padding:.5rem 0;text-underline-offset:.2em}
+.recording-list strong{font-weight:400}
+.recording-list span{display:block;margin-top:.3rem;color:rgba(255,255,255,.75);font:.8rem/1.35 var(--sans)}
 
 /* ---------- HARPS AND PERFORMANCES ---------- */
 .hero-credentials{margin:1.35rem 0 0;color:#f7ead8;font:.86rem/1.5 var(--sans)}
-.video-link{display:block}
-.video-link img{width:100%;height:100%;object-fit:cover}
 .video-source{display:inline-block;margin-top:.7rem;color:#f7ead8;font:.83rem var(--sans);text-underline-offset:.2em}
 .harp-grid,.feedback-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
 .harp-option{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
@@ -177,6 +180,7 @@ footer a{margin-left:1.2rem}
 
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:850px){
+  .video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .menu-btn{display:block}
   nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:.5rem 5% 1.5rem;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(44,36,30,.12)}
   nav.open{display:flex}
@@ -247,38 +251,60 @@ footer a{margin-left:1.2rem}
 <!-- VIDEOS -->
 <div class="videos-wrap" id="videos">
   <section class="section">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">Videos</p>
-        <h2>Watch &amp; listen.</h2>
-      </div>
-      <p>A taste of what to expect on the day. Press play to hear the harp in a real performance.</p>
-    </div>
+    <h2>Watch &amp; listen</h2>
 
     <div class="video-grid">
-
+      <figure class="video-card">
+        <div class="video" data-yt="xtbJ2rcS-bY">
+          <button class="video-play" type="button" aria-label="Play The Prayer"><i aria-hidden="true"></i></button>
+        </div>
+        <figcaption>The Prayer<span>Harp &amp; violin · Wedding Mass</span></figcaption>
+        <div class="video-links">
+          <a class="video-source" href="https://www.youtube.com/watch?v=xtbJ2rcS-bY" target="_blank" rel="noopener" aria-label="Watch The Prayer on YouTube">Watch on YouTube</a>
+          <a class="video-source" href="https://www.youtube.com/playlist?list=PLBPZRVr_CUbphJ9PkueltpHB9xOul9VaB" target="_blank" rel="noopener">Harp &amp; violin playlist</a>
+        </div>
+      </figure>
       <figure class="video-card">
         <div class="video" data-yt="OF_AARaifcs">
-          <button class="video-play" type="button" aria-label="Play video: Live harp performance"><i></i></button>
+          <button class="video-play" type="button" aria-label="Play For the Dancing and the Dreaming"><i aria-hidden="true"></i></button>
         </div>
-        <figcaption>Live harp performance<span>Michela Vella · Harp</span></figcaption>
-        <a class="video-source" href="https://youtu.be/OF_AARaifcs" target="_blank" rel="noopener">Watch on YouTube</a>
+        <figcaption>For the Dancing and the Dreaming<span>Pedal harp solo · Film music</span></figcaption>
+        <div class="video-links">
+          <a class="video-source" href="https://www.youtube.com/watch?v=OF_AARaifcs" target="_blank" rel="noopener" aria-label="Watch For the Dancing and the Dreaming on YouTube">Watch on YouTube</a>
+          <a class="video-source" href="https://www.youtube.com/playlist?list=PLBPZRVr_CUbr_thIGQ4kYv7hN2-Eos17H" target="_blank" rel="noopener">Pedal harp playlist</a>
+        </div>
       </figure>
-
       <figure class="video-card">
-        <a class="video video-link" href="https://vimeo.com/775569660" target="_blank" rel="noopener" aria-label="Watch Nataliana on Vimeo">
-          <img src="https://i.vimeocdn.com/video/1556272287-ad7422ec196de0e1f2a6ec7af63ec2fd67b00b316b906cae2c0536e942c07f97-d_960" alt="" loading="lazy">
-          <span class="video-play" aria-hidden="true"><i></i></span>
-        </a>
-        <figcaption>Nataliana by Deborah Henson-Conant<span>Solo harp · Malta School of Music</span></figcaption>
-        <a class="video-source" href="https://vimeo.com/775569660" target="_blank" rel="noopener">Watch on Vimeo</a>
+        <div class="video" data-yt="zPPwWLcyYaE">
+          <button class="video-play" type="button" aria-label="Play May It Be"><i aria-hidden="true"></i></button>
+        </div>
+        <figcaption>May It Be<span>Lever harp solo · Enya</span></figcaption>
+        <div class="video-links">
+          <a class="video-source" href="https://www.youtube.com/watch?v=zPPwWLcyYaE" target="_blank" rel="noopener" aria-label="Watch May It Be on YouTube">Watch on YouTube</a>
+          <a class="video-source" href="https://www.youtube.com/playlist?list=PLBPZRVr_CUbrv9HfeaQC00FAnwiaO8k3a" target="_blank" rel="noopener">Lever harp playlist</a>
+        </div>
       </figure>
-
+      <figure class="video-card">
+        <div class="video video-short" data-yt="BIRB-ugFG3Q">
+          <button class="video-play" type="button" aria-label="Play A Thousand Years"><i aria-hidden="true"></i></button>
+        </div>
+        <figcaption>A Thousand Years<span>Harp &amp; cello · Christina Perri</span></figcaption>
+        <div class="video-links">
+          <a class="video-source" href="https://www.youtube.com/shorts/BIRB-ugFG3Q" target="_blank" rel="noopener" aria-label="Watch A Thousand Years on YouTube">Watch on YouTube</a>
+          <a class="video-source" href="https://www.youtube.com/playlist?list=PLBPZRVr_CUbrK9j-WqjYwsbeyFwyo62Yf" target="_blank" rel="noopener">Harp &amp; cello playlist</a>
+        </div>
+      </figure>
     </div>
 
-    <p class="video-more">
-      <a class="button button-light" href="https://youtube.com/playlist?list=PLBPZRVr_CUbrK9j-WqjYwsbeyFwyo62Yf" target="_blank" rel="noopener">More on YouTube</a>
-    </p>
+    <details class="recording-list">
+      <summary>More recordings with flute and voice</summary>
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=wYnmin4eddw" target="_blank" rel="noopener"><strong>Canon</strong><span>Harp &amp; flute</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=FhnR50WpRYM" target="_blank" rel="noopener"><strong>Mulej Fidejk</strong><span>Harp, flute &amp; Nadine Axisa</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=rKTYBc0rNXw" target="_blank" rel="noopener"><strong>Until I Found You</strong><span>Harp &amp; Hannah Theuma</span></a></li>
+        <li><a href="https://www.youtube.com/shorts/uCsE3hz_T-k" target="_blank" rel="noopener"><strong>Ave Maria</strong><span>Harp &amp; Jolene Samhan</span></a></li>
+      </ul>
+    </details>
   </section>
 </div>
 
@@ -528,7 +554,7 @@ footer a{margin-left:1.2rem}
   <div>
     <a href="mailto:michelavella.harp@gmail.com">Email</a>
     <a href="https://www.instagram.com/michelavella.harpist/" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://youtube.com/playlist?list=PLBPZRVr_CUbrK9j-WqjYwsbeyFwyo62Yf" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.youtube.com/@MichelaVellaHarp" target="_blank" rel="noopener">YouTube</a>
   </div>
   <span>© 2026 Michela Vella</span>
 </footer>
@@ -551,17 +577,19 @@ footer a{margin-left:1.2rem}
     var probe=new Image();
     probe.onload=function(){if(probe.naturalWidth>320)box.style.backgroundImage='url('+hi+')'};
     probe.src=hi;
-    box.querySelector('.video-play').addEventListener('click',function(){
+    var play=box.querySelector('.video-play');
+    play.addEventListener('click',function(){
       if(location.protocol==='file:'){ /* YouTube blocks embeds on local files */
         window.open('https://youtu.be/'+id,'_blank','noopener');return;
       }
       var f=document.createElement('iframe');
       f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&hd=1';
-      f.title='Michela Vella – harp performance';
+      f.title=play.getAttribute('aria-label');
       f.referrerPolicy='strict-origin-when-cross-origin';
       f.allow='accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen=true;
-      box.innerHTML='';box.appendChild(f);
+      box.replaceChildren(f);
+      f.focus();
     });
   });
 
