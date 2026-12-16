@@ -10,7 +10,8 @@
 <meta property="og:title" content="Michela Vella | Harpist in Malta">
 <meta property="og:description" content="Live harp music for weddings, corporate events and productions across Malta.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="images/hero-harpist.jpg">
+<meta property="og:image" content="https://michelavellaharp-hub.github.io/michela-harp/images/hero-harpist.jpg">
+<meta property="og:url" content="https://michelavellaharp-hub.github.io/michela-harp/">
 
 <style>
 /* ---------- GENERAL ---------- */
@@ -113,18 +114,43 @@ nav a:not(.nav-cta):hover{opacity:.6}
 .video-card figcaption span{display:block;margin-top:.2rem;font:.78rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .video-more{margin-top:2.4rem}
 
-/* ---------- GALLERY ---------- */
-.performance-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.performance-grid figure{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;background:#dfd3c4}
-.performance-grid img{height:100%;object-fit:cover;transition:transform .55s ease}
-.performance-grid figure:after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(28,20,15,.88),rgba(28,20,15,.2) 45%,transparent 72%);opacity:0;transition:.35s}
-.performance-grid figcaption{position:absolute;z-index:2;right:0;bottom:0;left:0;padding:1.4rem 1.5rem;color:#fff;opacity:0;transform:translateY(14px);transition:.35s}
-.performance-grid figcaption strong{display:block;margin-bottom:.35rem;font-size:1.2rem;font-weight:400}
-.performance-grid figcaption span{display:block;margin-bottom:.5rem;color:rgba(255,255,255,.82);font:.7rem var(--sans);letter-spacing:.09em;text-transform:uppercase}
-.performance-grid figcaption p{margin:0;color:rgba(255,255,255,.9);font-size:.9rem;line-height:1.5}
-.performance-grid figure:hover:after,.performance-grid figure:focus-within:after{opacity:1}
-.performance-grid figure:hover figcaption,.performance-grid figure:focus-within figcaption{opacity:1;transform:none}
-.performance-grid figure:hover img{transform:scale(1.025)}
+/* ---------- HARPS AND PERFORMANCES ---------- */
+.hero-credentials{margin:1.35rem 0 0;color:#f7ead8;font:.86rem/1.5 var(--sans)}
+.video-link{display:block}
+.video-link img{width:100%;height:100%;object-fit:cover}
+.video-source{display:inline-block;margin-top:.7rem;color:#f7ead8;font:.83rem var(--sans);text-underline-offset:.2em}
+.harp-grid,.feedback-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+.harp-option{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
+.harp-option img{height:clamp(14rem,29vw,25rem);object-fit:cover;object-position:center 42%}
+.harp-option>div{padding:1.6rem;flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.harp-option h3,.duo-options h3{margin-bottom:.75rem;font-size:1.7rem;font-weight:400}
+.harp-option p,.harp-guidance,.duo-options p{color:var(--muted)}
+.harp-option .button{margin-top:auto}
+.harp-guidance{margin:1.4rem 0 0}
+#harps,#events{padding-bottom:4rem}
+.duo-options{margin-top:2rem;padding:1.5rem 0 0;border-top:1px solid var(--line)}
+.duo-options p{max-width:45rem;margin-bottom:0}
+.event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.event-card{padding:1.5rem;background:var(--paper);border-top:2px solid var(--gold)}
+.event-type{margin-bottom:.7rem;color:var(--gold);font:700 .73rem/1.5 var(--sans)}
+.event-card h3{margin-bottom:.65rem;font-size:1.35rem;font-weight:400}
+.event-card p:not(.event-type){margin-bottom:.8rem;color:var(--muted)}
+.event-card p:last-child{margin-bottom:0}
+.event-card a{font:.83rem var(--sans);text-underline-offset:.2em}
+.performance-photos{margin-top:2rem}
+.performance-photos summary{padding:.75rem 0;cursor:pointer;font:700 .88rem var(--sans)}
+.performance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem}
+.performance-grid figure{margin:0;background:var(--paper)}
+.performance-grid img{aspect-ratio:4/3;object-fit:cover}
+.performance-grid figcaption{padding:1rem}
+.performance-grid figcaption strong,.performance-grid figcaption span{display:block;margin-bottom:.35rem}
+.performance-grid figcaption span{font:.78rem/1.5 var(--sans);color:var(--muted)}
+.performance-grid figcaption p{margin:0;color:var(--muted)}
+.feedback-wrap{background:var(--paper);border-block:1px solid var(--line)}
+.feedback-wrap .section{padding-block:3.5rem}
+.feedback-grid figure{margin:0;padding:1.2rem 1.5rem;border-left:2px solid var(--gold)}
+.feedback-grid blockquote{margin:0 0 .7rem;font-size:1.2rem;line-height:1.5}
+.feedback-grid figcaption{color:var(--muted);font:.85rem var(--sans)}
 
 /* ---------- REPERTOIRE ---------- */
 .rep-wrap{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -142,14 +168,6 @@ nav a:not(.nav-cta):hover{opacity:.6}
 .faq details[open] summary:after{content:'–'}
 .faq details p{margin:.9rem 0 0;color:var(--muted);max-width:44rem}
 
-/* ---------- BEYOND ---------- */
-.beyond{width:min(90%,68rem);padding-top:2rem}
-.beyond-card{display:grid;grid-template-columns:34% 66%;gap:3rem;padding:2.5rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.beyond-card img{aspect-ratio:4/5;object-fit:cover}
-.beyond-card>div{align-self:center}
-.beyond-card h2{max-width:12ch;font-size:clamp(2.1rem,3.6vw,3.8rem)}
-.beyond-card p:not(.eyebrow){max-width:36rem;color:var(--muted)}
-
 /* ---------- ENQUIRY ---------- */
 .contact{width:100%;padding:5rem max(5%,calc((100% - 76rem)/2));background:var(--tan);color:#fff}
 .contact .eyebrow{color:#f5d3a6}
@@ -163,12 +181,10 @@ form{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem 1.4rem}
 label{font:700 .74rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#fff}
 label em{font-style:normal;font-weight:400;text-transform:none;letter-spacing:0;opacity:.85}
 input,select,textarea{width:100%;border:1px solid rgba(255,255,255,.6);border-radius:0;background:rgba(255,255,255,.1);padding:.9rem 1rem;color:#fff;font:1rem var(--serif);outline:none}
-input[type=date],input[type=time]{color-scheme:dark}
 select option{color:#2c241e;background:#fff}
 input::placeholder,textarea::placeholder{color:rgba(255,255,255,.7)}
 input:focus,select:focus,textarea:focus{border-color:#fff;background:rgba(255,255,255,.16)}
 textarea{min-height:9.5rem;resize:vertical;line-height:1.55}
-.hint{margin:0;color:rgba(255,255,255,.82);font:.78rem var(--sans)}
 .trap{position:absolute;left:-9999px;opacity:0}
 .submit-row{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:1.2rem;margin-top:.4rem}
 .submit{border:0;font-size:.85rem}
@@ -184,16 +200,11 @@ footer strong{color:var(--ink)}
 footer a{margin-left:1.2rem}
 
 /* ---------- RESPONSIVE ---------- */
-@media(hover:none){
-  .performance-grid figure:after{opacity:1}
-  .performance-grid figcaption{opacity:1;transform:none}
-  .performance-grid figcaption p{display:none}
-}
 @media(max-width:1000px){
   .services,.rep-grid{grid-template-columns:1fr}
   .service{flex-direction:row}
   .service img{width:38%;aspect-ratio:auto;height:auto;min-height:100%}
-  .performance-grid{grid-template-columns:repeat(2,1fr)}
+  .performance-grid,.event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:850px){
   .menu-btn{display:block}
@@ -203,8 +214,6 @@ footer a{margin-left:1.2rem}
   nav .nav-cta{margin-top:1rem;text-align:center;border:1px solid var(--brown)}
   .split,.section-heading,.contact-head{grid-template-columns:1fr;gap:2rem}
   .about-portrait{width:min(25rem,85%)}
-  .beyond-card{grid-template-columns:1fr}
-  .beyond-card img{width:min(22rem,80%)}
   form{grid-template-columns:1fr}
   .field.full,.submit-row{grid-column:auto}
 }
@@ -219,7 +228,7 @@ footer a{margin-left:1.2rem}
   .section{padding:4.5rem 0}
   .service{flex-direction:column}
   .service img{width:100%;aspect-ratio:4/5;min-height:0}
-  .performance-grid,.credentials{grid-template-columns:1fr}
+  .harp-grid,.event-grid,.feedback-grid,.performance-grid,.credentials{grid-template-columns:1fr}
   .contact{padding-top:4rem;padding-bottom:4rem}
   footer a{margin:0 1.2rem 0 0}
 }
@@ -237,12 +246,12 @@ footer a{margin-left:1.2rem}
   </a>
   <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
   <nav id="mainNav" aria-label="Main navigation">
+    <a href="#videos">Listen</a>
+    <a href="#harps">The harps</a>
     <a href="#services">Your event</a>
-    <a href="#about">About me</a>
-    <a href="#videos">Videos</a>
-    <a href="#events">Gallery</a>
-    <a href="#faq">FAQs</a>
-    <a class="nav-cta" href="#enquire">Enquire</a>
+    <a href="#events">Performances</a>
+    <a href="#about">About</a>
+    <a class="nav-cta" href="#enquire">Check availability</a>
   </nav>
 </header>
 
@@ -254,13 +263,81 @@ footer a{margin-left:1.2rem}
   <img class="hero-image" src="images/hero-harpist.jpg" alt="Close-up of Michela Vella performing on pedal harp" fetchpriority="high">
   <div class="hero-copy">
     <p class="eyebrow">Harpist in Malta · Weddings · Corporate · Productions</p>
-    <h1>Live harp music for your occasion.</h1>
-    <p class="hero-lead">I’m Michela Vella, a classically trained harpist based in Malta, creating an elegant atmosphere for weddings, corporate events and productions.</p>
+    <h1>Live harp music in Malta.</h1>
+    <p class="hero-lead">I’m Michela Vella, a classically trained harpist performing at weddings, private celebrations and corporate events across Malta. Choose pedal or lever harp, solo or with another musician.</p>
     <div class="hero-actions">
-      <a class="button button-light" href="#enquire">Enquire about your event</a>
+      <a class="button button-light" href="#enquire">Check availability</a>
       <a class="button button-ghost" href="#videos">Watch &amp; listen</a>
     </div>
+    <p class="hero-credentials">Diploma in Harp Performance · Malta Youth Orchestra harpist</p>
   </div>
+</section>
+
+<!-- VIDEOS -->
+<div class="videos-wrap" id="videos">
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Videos</p>
+        <h2>Watch &amp; listen.</h2>
+      </div>
+      <p>A taste of what to expect on the day. Press play to hear the harp in a real performance.</p>
+    </div>
+
+    <div class="video-grid">
+
+      <figure class="video-card">
+        <div class="video" data-yt="OF_AARaifcs">
+          <button class="video-play" type="button" aria-label="Play video: Live harp performance"><i></i></button>
+        </div>
+        <figcaption>Live harp performance<span>Michela Vella · Harp</span></figcaption>
+        <a class="video-source" href="https://youtu.be/OF_AARaifcs" target="_blank" rel="noopener">Watch on YouTube</a>
+      </figure>
+
+      <figure class="video-card">
+        <a class="video video-link" href="https://vimeo.com/775569660" target="_blank" rel="noopener" aria-label="Watch Nataliana on Vimeo">
+          <img src="https://i.vimeocdn.com/video/1556272287-ad7422ec196de0e1f2a6ec7af63ec2fd67b00b316b906cae2c0536e942c07f97-d_960" alt="" loading="lazy">
+          <span class="video-play" aria-hidden="true"><i></i></span>
+        </a>
+        <figcaption>Nataliana by Deborah Henson-Conant<span>Solo harp · Malta School of Music</span></figcaption>
+        <a class="video-source" href="https://vimeo.com/775569660" target="_blank" rel="noopener">Watch on Vimeo</a>
+      </figure>
+
+    </div>
+
+    <p class="video-more">
+      <a class="button button-light" href="https://youtube.com/playlist?list=PLBPZRVr_CUbrK9j-WqjYwsbeyFwyo62Yf" target="_blank" rel="noopener">More on YouTube</a>
+    </p>
+  </section>
+</div>
+
+<!-- HARPS -->
+<section class="section" id="harps">
+  <div class="section-heading">
+    <h2>Which harp suits your event?</h2>
+    <p>I play two harps with different sounds and footprints. Your venue, the atmosphere you want and any special song requests can help us choose.</p>
+  </div>
+  <div class="harp-grid">
+    <article class="harp-option">
+      <img src="images/harpist-portrait.jpg" alt="Michela seated at her pedal harp" loading="lazy">
+      <div>
+        <h3>Pedal harp</h3>
+        <p>A full, resonant sound and a larger presence in the room. The pedals make it easier to play music with frequent key changes.</p>
+        <p><strong>A good fit for</strong> church ceremonies, formal receptions and programmes with a wide range of music.</p>
+        <a class="button button-dark" href="#enquire" data-harp="Pedal harp">Enquire about pedal harp</a>
+      </div>
+    </article>
+    <article class="harp-option">
+      <img src="images/lever-harp-wedding.jpg" alt="Lever harp beside a candlelit wedding table" loading="lazy">
+      <div>
+        <h3>Lever harp (Celtic harp)</h3>
+        <p>A lighter, intimate sound and a more compact setup. I can advise on which arrangements work well on this harp if you have a song in mind.</p>
+        <p><strong>A good fit for</strong> intimate ceremonies, drinks receptions and venues with limited space.</p>
+        <a class="button button-dark" href="#enquire" data-harp="Lever harp">Enquire about lever harp</a>
+      </div>
+    </article>
+  </div>
+  <p class="harp-guidance">Unsure which to choose? <a href="#enquire">Tell me about your venue and the music you’d like</a>, and I’ll recommend a harp.</p>
 </section>
 
 <!-- SERVICES -->
@@ -310,13 +387,109 @@ footer a{margin-left:1.2rem}
         <ul>
           <li>Concerts and church performances</li>
           <li>Collaborations with singers and ensembles</li>
-          <li>Harp &amp; cello duo available</li>
+          <li>Solo harp and chamber collaborations</li>
         </ul>
         <a class="button button-dark" href="#enquire" data-type="Production">Enquire about a production</a>
       </div>
     </article>
   </div>
+  <div class="duo-options">
+    <h3>Solo harp and duos</h3>
+    <p>Book solo harp, harp &amp; violin or harp &amp; cello for your ceremony, drinks reception or dinner. If you have a singer in mind, ask about harp accompaniment.</p>
+  </div>
 </section>
+
+<!-- PERFORMANCES -->
+<section class="section" id="events">
+  <div class="section-heading">
+    <h2>Selected performances</h2>
+    <p>From wedding ceremonies and welcome drinks to orchestral concerts in Malta and Gozo.</p>
+  </div>
+  <div class="event-grid">
+    <article class="event-card">
+      <p class="event-type">Wedding ceremony</p>
+      <h3>Wedding Mass in Manikata</h3>
+      <p>Harp for a wedding Mass at the Old Church of St Joseph.</p>
+    </article>
+    <article class="event-card">
+      <p class="event-type">Reception</p>
+      <h3>The Xara Lodge</h3>
+      <p>Live harp for a reception at The Xara Lodge.</p>
+    </article>
+    <article class="event-card">
+      <p class="event-type">Hospitality</p>
+      <h3>Tauck welcome drinks</h3>
+      <p>Live harp on the Quadro Terrace at The Westin Dragonara Resort.</p>
+    </article>
+    <article class="event-card">
+      <p class="event-type">Malta Youth Orchestra</p>
+      <h3>Young Harmonies</h3>
+      <p>Orchestral harp at Teatru Manoel. The concert was produced by the Malta Philharmonic Orchestra.</p>
+      <a href="https://teatrumanoel.mt/event/young-harmonies/">Concert programme</a>
+    </article>
+    <article class="event-card">
+      <p class="event-type">Malta Concert Orchestra</p>
+      <h3>Notte Napoletana</h3>
+      <p>Orchestral harp at Pjazza Teatru Rjal under the direction of Dario Salvi.</p>
+    </article>
+    <article class="event-card">
+      <p class="event-type">Opera in Gozo</p>
+      <h3>Ewfonija Grand Operatic Concert</h3>
+      <p>Orchestral harp at Villa Fiorita, Marsalforn.</p>
+      <a href="https://www.eventbrite.com/e/the-ewfonija-grand-operatic-concert-tickets-1994827940068">Event programme</a>
+    </article>
+  </div>
+  <details class="performance-photos">
+    <summary>Browse performance photos</summary>
+  <div class="performance-grid">
+      <figure>
+        <img src="images/wedding-mass-harp.jpg" alt="Pedal harp arranged at the altar for a wedding Mass in Malta" loading="lazy">
+        <figcaption><strong>Wedding Mass</strong><span>Pedal harp · Ceremony</span><p>Pedal harp set beside the altar for a church wedding ceremony, surrounded by the couple’s floral arrangements.</p></figcaption>
+      </figure>
+  
+      <figure>
+        <img src="images/hotel-harpist.jpg" alt="Harp beside a limestone wall and fresh flowers" loading="lazy">
+        <figcaption><strong>Garden &amp; Venue Setting</strong><span>Harp · Floral styling</span><p>A harp set against Maltese limestone with fresh seasonal flowers.</p></figcaption>
+      </figure>
+  
+      <figure>
+        <img src="images/private-event-harp-cello.jpg" alt="Harp and cello performing together at a private event" loading="lazy">
+        <figcaption><strong>Private Event</strong><span>Harp &amp; cello · Live ensemble</span><p>Harp and cello performing together for an intimate private event.</p></figcaption>
+      </figure>
+  
+      <figure>
+        <img src="images/phoenicia-harp-event.jpg" alt="Pedal harp at a hospitality event" loading="lazy" style="object-position:70% center">
+        <figcaption><strong>Reception &amp; Hospitality</strong><span>Solo pedal harp</span><p>Solo pedal harp for guest arrival and background music at a formal hospitality event.</p></figcaption>
+      </figure>
+  
+      <figure>
+        <img src="images/orchestral-harpist.jpg" alt="Michela Vella performing on concert harp in an orchestral setting" loading="lazy" style="object-position:60% center">
+        <figcaption><strong>Orchestral Performance</strong><span>Malta Youth Orchestra</span><p>Concert harp in an orchestral setting as part of the Malta Youth Orchestra.</p></figcaption>
+      </figure>
+  
+      <figure>
+        <img src="images/harp-voice-church.jpg" alt="Harpist accompanying a singer in a church" loading="lazy" style="object-position:55% center">
+        <figcaption><strong>Harp &amp; Voice</strong><span>Church performance</span><p>Harp accompanying a vocalist in a church setting.</p></figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<div class="feedback-wrap">
+  <section class="section" id="testimonials">
+    <h2>Kind words from clients</h2>
+    <div class="feedback-grid">
+      <figure>
+        <blockquote>“Thank you so so much for yesterday and for being so flexible.”</blockquote>
+        <figcaption>Client feedback</figcaption>
+      </figure>
+      <figure>
+        <blockquote>“You played beautifully.”</blockquote>
+        <figcaption>Client feedback</figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
 
 <!-- ABOUT -->
 <section class="section split" id="about" style="padding-top:2rem">
@@ -330,89 +503,14 @@ footer a{margin-left:1.2rem}
     <p>My journey with the harp began at age nine — a moment of quiet fascination that grew into a lifelong calling. Over the years, the harp has taken me from the practice room to concert halls, cathedrals, gardens and events across Malta.</p>
     <p>In 2025, I received my Diploma in Harp Performance from the Malta School of Music, studying under Ms Caroline Muscat. I also hold a Diploma in Violin Performance, giving me experience performing from both sides of an ensemble.</p>
     <p>I currently perform with the Malta Youth Orchestra as well as at weddings, private celebrations and corporate events. I play both pedal and Celtic harp, and enjoy creating programmes that combine classical music with familiar contemporary pieces.</p>
-    <p>For each event, I work with my clients to choose music that suits the setting — whether that means carefully planning a wedding ceremony or simply creating the right atmosphere while guests arrive and mingle.</p>
+    <p>My mechanical engineering research also took me back to the harp. I studied pedal movement and developed a prosthetic-foot concept for pedal harpists. I presented the research at an international engineering conference.</p>
 
     <div class="credentials">
-      <div><small>Performance</small><strong>Diploma in Harp Performance</strong><span>Malta School of Music</span></div>
-      <div><small>Performance</small><strong>Diploma in Music Performance</strong><span>Violin</span></div>
+      <div><small>Performance</small><strong>Diploma in Harp Performance</strong><span>Malta School of Music · 2025</span></div>
+      <div><small>Performance</small><strong>Diploma in Violin Performance</strong><span>2022</span></div>
       <div><small>Orchestral</small><strong>Harpist</strong><span>Malta Youth Orchestra</span></div>
       <div><small>Based in</small><strong>Malta</strong><span>Pedal &amp; Celtic harp</span></div>
     </div>
-  </div>
-</section>
-
-<!-- VIDEOS -->
-<div class="videos-wrap" id="videos">
-  <section class="section">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">Videos</p>
-        <h2>Watch &amp; listen.</h2>
-      </div>
-      <p>A taste of what to expect on the day. Press play to hear the harp in a real performance.</p>
-    </div>
-
-    <div class="video-grid">
-
-      <figure class="video-card">
-        <div class="video" data-yt="OF_AARaifcs">
-          <button class="video-play" type="button" aria-label="Play video: Live harp performance"><i></i></button>
-        </div>
-        <figcaption>Live harp performance<span>Michela Vella · Harp</span></figcaption>
-      </figure>
-
-      <!-- TO ADD ANOTHER VIDEO: copy the whole <figure> above, paste it here,
-           and replace OF_AARaifcs with the new video's ID
-           (the part after youtu.be/ and before the "?"). -->
-
-    </div>
-
-    <p class="video-more">
-      <a class="button button-light" href="https://youtube.com/playlist?list=PLBPZRVr_CUbrK9j-WqjYwsbeyFwyo62Yf" target="_blank" rel="noopener">More on YouTube</a>
-    </p>
-  </section>
-</div>
-
-<!-- GALLERY -->
-<section class="section" id="events">
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow">Previous events</p>
-      <h2>A few moments from past performances.</h2>
-    </div>
-    <p>Weddings, private celebrations, hospitality events and orchestral performances across Malta.</p>
-  </div>
-
-  <div class="performance-grid">
-    <figure tabindex="0">
-      <img src="images/wedding-mass-harp.jpg" alt="Pedal harp arranged at the altar for a wedding Mass in Malta" loading="lazy">
-      <figcaption><strong>Wedding Mass</strong><span>Pedal harp · Ceremony</span><p>Pedal harp set beside the altar for a church wedding ceremony, surrounded by the couple’s floral arrangements.</p></figcaption>
-    </figure>
-
-    <figure tabindex="0">
-      <img src="images/hotel-harpist.jpg" alt="Harp beside a limestone wall and fresh flowers" loading="lazy">
-      <figcaption><strong>Garden &amp; Venue Setting</strong><span>Harp · Floral styling</span><p>A harp set against Maltese limestone with fresh seasonal flowers.</p></figcaption>
-    </figure>
-
-    <figure tabindex="0">
-      <img src="images/private-event-harp-cello.jpg" alt="Harp and cello performing together at a private event" loading="lazy">
-      <figcaption><strong>Private Event</strong><span>Harp &amp; cello · Live ensemble</span><p>Harp and cello performing together for an intimate private event.</p></figcaption>
-    </figure>
-
-    <figure tabindex="0">
-      <img src="images/phoenicia-harp-event.jpg" alt="Pedal harp at a hospitality event" loading="lazy" style="object-position:70% center">
-      <figcaption><strong>Reception &amp; Hospitality</strong><span>Solo pedal harp</span><p>Solo pedal harp for guest arrival and background music at a formal hospitality event.</p></figcaption>
-    </figure>
-
-    <figure tabindex="0">
-      <img src="images/orchestral-harpist.jpg" alt="Michela Vella performing on concert harp in an orchestral setting" loading="lazy" style="object-position:60% center">
-      <figcaption><strong>Orchestral Performance</strong><span>Malta Youth Orchestra</span><p>Concert harp in an orchestral setting as part of the Malta Youth Orchestra.</p></figcaption>
-    </figure>
-
-    <figure tabindex="0">
-      <img src="images/harp-voice-church.jpg" alt="Harpist accompanying a singer in a church" loading="lazy" style="object-position:55% center">
-      <figcaption><strong>Harp &amp; Voice</strong><span>Church performance</span><p>Harp accompanying a vocalist in a church setting.</p></figcaption>
-    </figure>
   </div>
 </section>
 
@@ -449,29 +547,16 @@ footer a{margin-left:1.2rem}
     </details>
     <details>
       <summary>Which harp do you play?</summary>
-      <p>I play both pedal and Celtic harp, and will recommend the best one for your venue and the style of music.</p>
+      <p>I play <a href="#harps">pedal and lever harp</a> and can recommend one for your venue and music.</p>
     </details>
     <details>
       <summary>Do you perform with other musicians?</summary>
-      <p>Yes. As well as solo harp, I perform as a harp and cello duo and can collaborate with singers and other instrumentalists.</p>
+      <p>Yes. I offer solo harp, harp &amp; violin and harp &amp; cello, and can accompany singers.</p>
     </details>
     <details>
       <summary>How do I secure my date?</summary>
       <p>Send me an enquiry using the form below. I will reply with availability and options, and we can confirm the details from there.</p>
     </details>
-  </div>
-</section>
-
-<!-- BEYOND MUSIC -->
-<section class="section beyond" id="beyond">
-  <div class="beyond-card">
-    <img src="images/engineering-harp-project.jpg" alt="Mechanical engineering research project displayed beside a harp" loading="lazy">
-    <div>
-      <p class="eyebrow">Beyond music</p>
-      <h2>A second side of my work.</h2>
-      <p>Alongside my work as a harpist, I am a mechanical engineer and researcher at the University of Malta. My undergraduate research brought my two fields together through the development of a prosthetic-foot concept for pedal harpists, informed by biomechanical analysis of harp-pedal movement.</p>
-      <p>The work was subsequently presented and published at an international engineering conference.</p>
-    </div>
   </div>
 </section>
 
@@ -496,59 +581,43 @@ footer a{margin-left:1.2rem}
     <input class="trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
     <div class="field">
-      <label for="firstName">Name</label>
-      <input id="firstName" name="First name" type="text" autocomplete="given-name" required>
+      <label for="name">Name</label>
+      <input id="name" name="Name" type="text" autocomplete="name" required>
     </div>
-    <div class="field">
-      <label for="lastName">Surname</label>
-      <input id="lastName" name="Surname" type="text" autocomplete="family-name" required>
-    </div>
-
-    <div class="field">
-      <label for="partnerFirst">Partner’s name <em>(optional)</em></label>
-      <input id="partnerFirst" name="Partner name" type="text">
-    </div>
-    <div class="field">
-      <label for="partnerLast">Partner’s surname <em>(optional)</em></label>
-      <input id="partnerLast" name="Partner surname" type="text">
-    </div>
-
     <div class="field">
       <label for="email">Email address</label>
       <input id="email" name="email" type="email" autocomplete="email" required>
     </div>
-    <div class="field">
-      <label for="phone">Mobile number</label>
-      <input id="phone" name="Mobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="+356 …" required>
-    </div>
-
     <div class="field">
       <label for="type">Type of event</label>
       <select id="type" name="Event type" required>
         <option value="" disabled selected>Select event type</option>
         <option>Wedding</option>
         <option>Corporate</option>
+        <option>Private celebration</option>
         <option>Production</option>
+        <option>Other</option>
       </select>
     </div>
     <div class="field">
-      <label for="venue">Venue</label>
-      <input id="venue" name="Venue" type="text" placeholder="Venue or locality" required>
-    </div>
-
-    <div class="field">
-      <label for="date">Date</label>
-      <input id="date" name="Date" type="date" required>
+      <label for="date">Event date or timeframe</label>
+      <input id="date" name="Event date or timeframe" type="text" placeholder="e.g. 12 June 2027, or still deciding" required>
     </div>
     <div class="field">
-      <label for="time">Time</label>
-      <input id="time" name="Time" type="time" required>
+      <label for="venue">Venue <em>(optional)</em></label>
+      <input id="venue" name="Venue" type="text" placeholder="Venue or locality">
     </div>
-
+    <div class="field">
+      <label for="harp">Harp preference <em>(optional)</em></label>
+      <select id="harp" name="Harp preference">
+        <option value="">Please advise</option>
+        <option>Pedal harp</option>
+        <option>Lever harp</option>
+      </select>
+    </div>
     <div class="field full">
-      <label for="message">Your message</label>
-      <textarea id="message" name="Message" required></textarea>
-      <p class="hint">This message fills itself in as you complete the form. Feel free to edit it or add anything else, such as music requests or the length of time you need.</p>
+      <label for="message">Anything else? <em>(optional)</em></label>
+      <textarea id="message" name="Message" maxlength="2500" placeholder="Tell me what part of the event you’d like music for, or ask about a duo or a particular song."></textarea>
     </div>
 
     <p class="status" id="formStatus" role="status" aria-live="polite"></p>
@@ -596,6 +665,7 @@ footer a{margin-left:1.2rem}
       var f=document.createElement('iframe');
       f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&hd=1';
       f.title='Michela Vella – harp performance';
+      f.referrerPolicy='strict-origin-when-cross-origin';
       f.allow='accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen=true;
       box.innerHTML='';box.appendChild(f);
@@ -604,40 +674,14 @@ footer a{margin-left:1.2rem}
 
   /* ---- Enquiry form ---- */
   var form=document.getElementById('enquiryForm'),
-      msg=document.getElementById('message'),
       status=document.getElementById('formStatus'),
-      sub=document.getElementById('submitBtn'),
-      edited=false;
-  var $=function(id){return document.getElementById(id)};
+      sub=document.getElementById('submitBtn');
 
-  var today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
-  $('date').min=today.toISOString().slice(0,10);
-
-  function nice(d){
-    if(!d)return'[date]';
-    var p=d.split('-');return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-  }
-  function build(){
-    var t=$('type').value,
-        type=t==='Wedding'?'wedding':t==='Corporate'?'corporate event':t==='Production'?'production':'[type of event]',
-        venue=$('venue').value.trim()||'[venue]',
-        time=$('time').value||'[time]',
-        pf=$('partnerFirst').value.trim(),
-        pl=$('partnerLast').value.trim(),
-        name=($('firstName').value.trim()+' '+$('lastName').value.trim()).trim(),
-        sign=name?'\n\nKind regards,\n'+name+(pf?' & '+pf+(pl?' '+pl:''):''):'';
-    return 'Hello! '+(pf?'We':'I')+' would like to enquire about your availability and rates for live harp music at '+(pf?'our ':'my ')+type+' on '+nice($('date').value)+' at '+venue+', starting at around '+time+'. Could you please let us know what options you offer and how we can reserve the date? Thank you very much!'+sign;
-  }
-  function refresh(){if(!edited)msg.value=build()}
-  msg.addEventListener('input',function(){edited=true});
-  ['firstName','lastName','partnerFirst','partnerLast','type','venue','date','time'].forEach(function(id){
-    $(id).addEventListener('input',refresh);$(id).addEventListener('change',refresh);
-  });
-  refresh();
-
-  /* Service buttons preselect the event type */
-  document.querySelectorAll('[data-type]').forEach(function(a){
-    a.addEventListener('click',function(){$('type').value=a.getAttribute('data-type');refresh()});
+  document.querySelectorAll('[data-type], [data-harp]').forEach(function(link){
+    link.addEventListener('click',function(){
+      if(link.dataset.type)form.elements.type.value=link.dataset.type;
+      if(link.dataset.harp)form.elements.harp.value=link.dataset.harp;
+    });
   });
 
   /* Send without leaving the page */
@@ -648,7 +692,7 @@ footer a{margin-left:1.2rem}
     sub.disabled=true;sub.textContent='Sending…';
     fetch('https://formsubmit.co/ajax/michelavella.harp@gmail.com',{
       method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)
-    }).then(function(r){return r.json().then(function(j){return{ok:r.ok&&String(j.success)!=='false',j:j}})})
+    }).then(function(r){return r.json().then(function(j){return{ok:r.ok&&String(j.success)==='true',j:j}})})
     .then(function(res){
       if(!res.ok)throw new Error(res.j&&res.j.message||'failed');
       form.reset();edited=false;refresh();
