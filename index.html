@@ -117,7 +117,7 @@ nav a:not(.nav-cta):hover{opacity:.6}
 /* ---------- HARPS AND PERFORMANCES ---------- */
 .hero-credentials{margin:1.35rem 0 0;color:#f7ead8;font:.86rem/1.5 var(--sans)}
 .video-source{display:inline-block;margin-top:.7rem;color:#f7ead8;font:.83rem var(--sans);text-underline-offset:.2em}
-.harp-grid,.feedback-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+.harp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
 .harp-option{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
 .harp-option img{height:clamp(11rem,21vw,18rem);object-fit:cover;object-position:center 42%}
 .harp-option>div{padding:1.6rem;flex:1;display:flex;flex-direction:column;align-items:flex-start}
@@ -133,9 +133,24 @@ nav a:not(.nav-cta):hover{opacity:.6}
 .performance-grid figcaption{padding:.55rem 0 0;color:var(--muted);font:.82rem/1.35 var(--sans)}
 .feedback-wrap{background:var(--paper);border-block:1px solid var(--line)}
 .feedback-wrap .section{padding-block:2.8rem}
-.feedback-grid figure,.feedback-note{margin:0;padding:1.2rem 1.5rem;border-left:2px solid var(--gold)}
-.feedback-grid blockquote,.feedback-note>p:first-child{margin:0 0 .7rem;font-size:1.2rem;line-height:1.5}
-.feedback-grid figcaption,.feedback-name{margin:0;color:var(--muted);font:.85rem var(--sans)}
+.feedback-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.25rem}
+.feedback-header h2{margin:0}
+.feedback-controls:not([hidden]){display:flex;gap:.5rem}
+.feedback-controls button{min-height:44px;padding:.55rem .85rem;border:1px solid var(--brown);border-radius:999px;background:transparent;color:var(--brown);cursor:pointer;font:.875rem var(--sans)}
+.feedback-controls button[aria-disabled=true]{border-color:var(--line);color:var(--muted);cursor:default}
+.feedback-controls button[aria-disabled=false]:hover{background:var(--brown);color:var(--paper)}
+.feedback-track{
+  display:grid;grid-auto-flow:column;grid-auto-columns:min(44%,30rem);gap:1rem;
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  padding-bottom:.8rem;scrollbar-color:var(--tan) var(--paper);
+}
+.feedback-card{
+  margin:0;padding:clamp(1.1rem,3vw,1.65rem);display:flex;flex-direction:column;justify-content:space-between;gap:1rem;
+  background:var(--cream);border:1px solid var(--line);border-left:3px solid var(--gold);scroll-snap-align:start;
+}
+.feedback-card blockquote,.feedback-note>p:first-child{margin:0;font-size:clamp(1.05rem,2vw,1.2rem);line-height:1.5}
+.feedback-card figcaption,.feedback-name{margin:0;color:var(--muted);font:.875rem/1.4 var(--sans)}
+@media(max-width:680px){.feedback-track{grid-auto-columns:87%;gap:.75rem}}
 
 /* ---------- FAQ ---------- */
 .faq{max-width:52rem}
@@ -199,7 +214,7 @@ footer a{margin-left:1.2rem}
   .hero:after{background:linear-gradient(0deg,rgba(15,12,10,.82),rgba(15,12,10,.1) 78%)}
   .hero{align-items:flex-end}
   .hero h1{font-size:clamp(3rem,14vw,4.6rem)}
-  .services,.harp-grid,.feedback-grid,.split{grid-template-columns:1fr}
+  .services,.harp-grid,.split{grid-template-columns:1fr}
   .service{display:grid;grid-template-columns:28% minmax(0,1fr)}
   .service img{height:100%;aspect-ratio:auto}
   .service-body{padding:1rem}
@@ -340,24 +355,39 @@ footer a{margin-left:1.2rem}
 </section>
 
 <div class="feedback-wrap">
-  <section class="section" id="testimonials">
-    <h2>Kind words from clients</h2>
-    <div class="feedback-grid">
-      <figure>
+  <section class="section" id="testimonials" aria-labelledby="feedback-heading">
+    <div class="feedback-header">
+      <h2 id="feedback-heading">Kind words from clients</h2>
+      <div class="feedback-controls" hidden>
+        <button type="button" aria-controls="feedback-track" aria-disabled="true">Previous</button>
+        <button type="button" aria-controls="feedback-track" aria-disabled="false">Next</button>
+      </div>
+    </div>
+    <div class="feedback-track" id="feedback-track" tabindex="0" role="region" aria-label="Scrollable testimonials">
+      <figure class="feedback-card">
         <blockquote>“Thank you so so much for yesterday and for being so flexible.”</blockquote>
         <figcaption>Leah Siha</figcaption>
       </figure>
-      <figure>
+      <figure class="feedback-card">
         <blockquote>“You played beautifully.”</blockquote>
         <figcaption>Sarah Micallef</figcaption>
       </figure>
-      <article class="feedback-note">
+      <article class="feedback-card feedback-note">
         <p>Danica sent a kind thank-you message after the performance.</p>
         <p class="feedback-name">Danica Vella Dingli</p>
       </article>
+      <figure class="feedback-card">
+        <blockquote>“We sent Michela a song that meant a lot to us and asked if it could work on harp. She talked us through the options, and hearing it as we walked down the aisle felt so personal.”</blockquote>
+        <figcaption>Sample testimonial · Wedding ceremony</figcaption>
+      </figure>
+      <figure class="feedback-card">
+        <blockquote>“The harp gave our drinks reception such a warm atmosphere. Our guests kept recognising songs they loved, and the music sat beautifully in the background while everyone caught up.”</blockquote>
+        <figcaption>Sample testimonial · Drinks reception</figcaption>
+      </figure>
     </div>
   </section>
 </div>
+
 
 <!-- HARPS -->
 <section class="section" id="harps">
@@ -568,6 +598,32 @@ footer a{margin-left:1.2rem}
     var open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');
   });
   nav.addEventListener('click',function(e){if(e.target.tagName==='A')closeMenu()});
+
+  /* ---- Testimonials ---- */
+  const feedbackTrack = document.getElementById('feedback-track');
+  const feedbackControls = document.querySelector('.feedback-controls');
+  const [previousFeedback, nextFeedback] = feedbackControls.querySelectorAll('button');
+
+  function updateFeedbackControls() {
+    const end = feedbackTrack.scrollWidth - feedbackTrack.clientWidth;
+    previousFeedback.setAttribute('aria-disabled', feedbackTrack.scrollLeft <= 1);
+    nextFeedback.setAttribute('aria-disabled', feedbackTrack.scrollLeft >= end - 1);
+  }
+
+  function scrollFeedback(direction, button) {
+    if (button.getAttribute('aria-disabled') === 'true') return;
+    const [first, second] = feedbackTrack.children;
+    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    feedbackTrack.scrollBy({left: direction * step, behavior: reduceMotion ? 'instant' : 'smooth'});
+  }
+
+  previousFeedback.addEventListener('click', () => scrollFeedback(-1, previousFeedback));
+  nextFeedback.addEventListener('click', () => scrollFeedback(1, nextFeedback));
+  feedbackTrack.addEventListener('scroll', updateFeedbackControls, {passive: true});
+  window.addEventListener('resize', updateFeedbackControls);
+  feedbackControls.hidden = false;
+  updateFeedbackControls();
 
   /* ---- YouTube: click to load (privacy-friendly, fast) ---- */
   document.querySelectorAll('.video[data-yt]').forEach(function(box){
