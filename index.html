@@ -360,6 +360,7 @@ footer a{margin-left:1.2rem}
     <div class="feedback-header">
       <h2 id="feedback-heading">Kind words from clients</h2>
       <div class="feedback-controls" hidden>
+        <button type="button" aria-controls="feedback-track">Pause</button>
         <button type="button" aria-controls="feedback-track" aria-disabled="true">Previous</button>
         <button type="button" aria-controls="feedback-track" aria-disabled="false">Next</button>
       </div>
@@ -603,7 +604,12 @@ footer a{margin-left:1.2rem}
   /* ---- Testimonials ---- */
   const feedbackTrack = document.getElementById('feedback-track');
   const feedbackControls = document.querySelector('.feedback-controls');
-  const [previousFeedback, nextFeedback] = feedbackControls.querySelectorAll('button');
+  const [toggleFeedback, previousFeedback, nextFeedback] = feedbackControls.querySelectorAll('button');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let feedbackPlaying = !reducedMotion.matches;
+  let feedbackVisible = false;
+  let feedbackHovered = false;
+  let feedbackTimer;
 
   function updateFeedbackControls() {
     const end = feedbackTrack.scrollWidth - feedbackTrack.clientWidth;
@@ -611,20 +617,68 @@ footer a{margin-left:1.2rem}
     nextFeedback.setAttribute('aria-disabled', feedbackTrack.scrollLeft >= end - 1);
   }
 
-  function scrollFeedback(direction, button) {
-    if (button.getAttribute('aria-disabled') === 'true') return;
+  function scrollFeedback(direction) {
     const [first, second] = feedbackTrack.children;
     const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    feedbackTrack.scrollBy({left: direction * step, behavior: reduceMotion ? 'instant' : 'smooth'});
+    feedbackTrack.scrollBy({left: direction * step, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
   }
 
-  previousFeedback.addEventListener('click', () => scrollFeedback(-1, previousFeedback));
-  nextFeedback.addEventListener('click', () => scrollFeedback(1, nextFeedback));
+  function scheduleFeedback() {
+    window.clearTimeout(feedbackTimer);
+    if (!feedbackPlaying || !feedbackVisible || feedbackHovered || document.hidden) return;
+    feedbackTimer = window.setTimeout(() => {
+      if (nextFeedback.getAttribute('aria-disabled') === 'true') {
+        feedbackTrack.scrollTo({left: 0, behavior: 'instant'});
+      } else {
+        scrollFeedback(1);
+      }
+      scheduleFeedback();
+    }, 5500);
+  }
+
+  function setFeedbackPlaying(playing) {
+    feedbackPlaying = playing;
+    toggleFeedback.textContent = playing ? 'Pause' : 'Play';
+    toggleFeedback.setAttribute('aria-label', playing ? 'Pause automatic testimonial scrolling' : 'Play automatic testimonial scrolling');
+    scheduleFeedback();
+  }
+
+  function moveFeedback(direction, button) {
+    if (button.getAttribute('aria-disabled') === 'true') return;
+    setFeedbackPlaying(false);
+    scrollFeedback(direction);
+  }
+
+  toggleFeedback.addEventListener('click', () => setFeedbackPlaying(!feedbackPlaying));
+  previousFeedback.addEventListener('click', () => moveFeedback(-1, previousFeedback));
+  nextFeedback.addEventListener('click', () => moveFeedback(1, nextFeedback));
   feedbackTrack.addEventListener('scroll', updateFeedbackControls, {passive: true});
+  feedbackTrack.addEventListener('focusin', () => setFeedbackPlaying(false));
+  feedbackTrack.addEventListener('pointerdown', () => setFeedbackPlaying(false));
+  feedbackTrack.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'touch') return;
+    feedbackHovered = true;
+    scheduleFeedback();
+  });
+  feedbackTrack.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'touch') return;
+    feedbackHovered = false;
+    scheduleFeedback();
+  });
+  document.addEventListener('visibilitychange', scheduleFeedback);
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) setFeedbackPlaying(false);
+  });
   window.addEventListener('resize', updateFeedbackControls);
+
+  const feedbackObserver = new IntersectionObserver(([entry]) => {
+    feedbackVisible = entry.intersectionRatio >= 0.5;
+    scheduleFeedback();
+  }, {threshold: 0.5});
+  feedbackObserver.observe(feedbackTrack);
   feedbackControls.hidden = false;
   updateFeedbackControls();
+  setFeedbackPlaying(feedbackPlaying);
 
   /* ---- YouTube: click to load (privacy-friendly, fast) ---- */
   document.querySelectorAll('.video[data-yt]').forEach(function(box){
