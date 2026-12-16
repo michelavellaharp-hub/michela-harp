@@ -31,7 +31,7 @@ p{line-height:1.7}
 .skip{position:absolute;left:-999px;top:0;background:#fff;padding:.7rem 1rem;z-index:100}
 .skip:focus{left:0}
 
-.section{width:min(90%,76rem);margin:auto;padding:6.5rem 0}
+.section{width:min(90%,76rem);margin:auto;padding:clamp(2.6rem,5vw,4.25rem) 0}
 h2{margin-bottom:1.2rem;font-size:clamp(2.3rem,4.4vw,4.6rem);font-weight:400;line-height:1.02;letter-spacing:-.03em}
 .eyebrow{margin-bottom:1.1rem;color:var(--gold);font:700 .74rem/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase}
 .button{display:inline-block;padding:.95rem 1.4rem;border-radius:999px;font:700 .8rem var(--sans);letter-spacing:.03em;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:.2s}
@@ -62,22 +62,22 @@ nav a:not(.nav-cta):hover{opacity:.6}
 .menu-btn[aria-expanded=true] span:after{top:0;transform:rotate(-45deg)}
 
 /* ---------- HERO ---------- */
-.hero{position:relative;min-height:calc(100svh - 92px);display:flex;align-items:center;overflow:hidden;background:#161412}
+.hero{position:relative;min-height:clamp(29rem,72svh,48rem);display:flex;align-items:center;overflow:hidden;background:#161412}
 .hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,12,10,.76) 0%,rgba(15,12,10,.45) 40%,rgba(15,12,10,.08) 72%)}
-.hero-copy{position:relative;z-index:2;width:min(90%,76rem);margin:0 auto;padding:4.5rem 0;color:#fff}
+.hero-copy{position:relative;z-index:2;width:min(90%,76rem);margin:0 auto;padding:3rem 0;color:#fff}
 .hero .eyebrow{color:var(--gold-light)}
-.hero h1{max-width:11ch;margin:0 0 1.4rem;font-size:clamp(3.6rem,6vw,6rem);font-weight:400;line-height:.95;letter-spacing:-.035em}
+.hero h1{max-width:13ch;margin:0 0 1.4rem;font-size:clamp(3.6rem,6vw,6rem);font-weight:400;line-height:.95;letter-spacing:-.035em}
 .hero-lead{max-width:34rem;margin-bottom:2rem;color:rgba(255,255,255,.92);font-size:1.08rem}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
 
 /* ---------- SERVICES ---------- */
-.section-heading{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:3.2rem}
+.section-heading{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:2rem}
 .section-heading h2{max-width:11ch;margin-bottom:0}
 .section-heading>p{max-width:32rem;margin-bottom:.4rem;color:var(--muted)}
 .services{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
 .service{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line)}
-.service img{aspect-ratio:4/5;object-fit:cover}
+.service img{aspect-ratio:16/10;object-fit:cover}
 .service-body{display:flex;flex-direction:column;flex:1;padding:1.6rem}
 .service h3{margin-bottom:.6rem;font-size:1.7rem;font-weight:400}
 .service p{color:var(--muted);font-size:.98rem}
@@ -86,18 +86,13 @@ nav a:not(.nav-cta):hover{opacity:.6}
 .service .button{margin-top:auto;align-self:flex-start}
 
 /* ---------- ABOUT ---------- */
-.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:5.5rem;align-items:start}
-.about-title h2{max-width:9ch}
-.about-portrait{width:72%;margin-top:2.5rem;aspect-ratio:4/5;object-fit:cover;object-position:center 38%}
-.about-copy{padding-top:1.7rem;color:#4d443d}
-.about-copy>p{max-width:39rem}
-.credentials{display:grid;grid-template-columns:repeat(2,1fr);margin-top:3rem;border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.credentials div{padding:1.2rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.credentials small{display:block;margin-bottom:.7rem;color:var(--gold);font:700 .68rem var(--sans);letter-spacing:.12em;text-transform:uppercase}
-.credentials strong,.credentials span{display:block}
-.credentials strong{font-size:.95rem;font-weight:400}
-.credentials span{margin-top:.25rem;color:var(--muted);font-size:.85rem}
-
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:clamp(1.3rem,5vw,4rem);align-items:center}
+.about-portrait{width:100%;max-width:22rem;aspect-ratio:4/3;object-fit:cover;object-position:center 38%}
+.about-copy>p{max-width:39rem;color:var(--muted)}
+.credentials{padding:0;margin:1.15rem 0 0;list-style:none}
+.credentials li{display:flex;flex-wrap:wrap;gap:.2rem .7rem;padding:.65rem 0;border-top:1px solid var(--line);font-size:.95rem}
+.credentials li span{color:var(--muted)}
+ 
 /* ---------- VIDEOS ---------- */
 .videos-wrap{background:#241b15;color:#fff}
 .videos-wrap .eyebrow{color:var(--gold-light)}
@@ -121,42 +116,23 @@ nav a:not(.nav-cta):hover{opacity:.6}
 .video-source{display:inline-block;margin-top:.7rem;color:#f7ead8;font:.83rem var(--sans);text-underline-offset:.2em}
 .harp-grid,.feedback-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
 .harp-option{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
-.harp-option img{height:clamp(14rem,29vw,25rem);object-fit:cover;object-position:center 42%}
+.harp-option img{height:clamp(11rem,21vw,18rem);object-fit:cover;object-position:center 42%}
 .harp-option>div{padding:1.6rem;flex:1;display:flex;flex-direction:column;align-items:flex-start}
 .harp-option h3,.duo-options h3{margin-bottom:.75rem;font-size:1.7rem;font-weight:400}
 .harp-option p,.harp-guidance,.duo-options p{color:var(--muted)}
 .harp-option .button{margin-top:auto}
 .harp-guidance{margin:1.4rem 0 0}
-#harps,#events{padding-bottom:4rem}
 .duo-options{margin-top:2rem;padding:1.5rem 0 0;border-top:1px solid var(--line)}
 .duo-options p{max-width:45rem;margin-bottom:0}
-.event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.event-card{padding:1.5rem;background:var(--paper);border-top:2px solid var(--gold)}
-.event-type{margin-bottom:.7rem;color:var(--gold);font:700 .73rem/1.5 var(--sans)}
-.event-card h3{margin-bottom:.65rem;font-size:1.35rem;font-weight:400}
-.event-card p:not(.event-type){margin-bottom:.8rem;color:var(--muted)}
-.event-card p:last-child{margin-bottom:0}
-.event-card a{font:.83rem var(--sans);text-underline-offset:.2em}
-.performance-photos{margin-top:2rem}
-.performance-photos summary{padding:.75rem 0;cursor:pointer;font:700 .88rem var(--sans)}
-.performance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem}
-.performance-grid figure{margin:0;background:var(--paper)}
+.performance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem;margin-top:1.5rem}
+.performance-grid figure{margin:0}
 .performance-grid img{aspect-ratio:4/3;object-fit:cover}
-.performance-grid figcaption{padding:1rem}
-.performance-grid figcaption strong,.performance-grid figcaption span{display:block;margin-bottom:.35rem}
-.performance-grid figcaption span{font:.78rem/1.5 var(--sans);color:var(--muted)}
-.performance-grid figcaption p{margin:0;color:var(--muted)}
+.performance-grid figcaption{padding:.55rem 0 0;color:var(--muted);font:.82rem/1.35 var(--sans)}
 .feedback-wrap{background:var(--paper);border-block:1px solid var(--line)}
-.feedback-wrap .section{padding-block:3.5rem}
-.feedback-grid figure{margin:0;padding:1.2rem 1.5rem;border-left:2px solid var(--gold)}
-.feedback-grid blockquote{margin:0 0 .7rem;font-size:1.2rem;line-height:1.5}
-.feedback-grid figcaption{color:var(--muted);font:.85rem var(--sans)}
-
-/* ---------- REPERTOIRE ---------- */
-.rep-wrap{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.rep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
-.rep-grid h3{margin-bottom:.7rem;font-size:1.5rem;font-weight:400}
-.rep-grid p{color:var(--muted);font-size:.98rem}
+.feedback-wrap .section{padding-block:2.8rem}
+.feedback-grid figure,.feedback-note{margin:0;padding:1.2rem 1.5rem;border-left:2px solid var(--gold)}
+.feedback-grid blockquote,.feedback-note>p:first-child{margin:0 0 .7rem;font-size:1.2rem;line-height:1.5}
+.feedback-grid figcaption,.feedback-name{margin:0;color:var(--muted);font:.85rem var(--sans)}
 
 /* ---------- FAQ ---------- */
 .faq{max-width:52rem}
@@ -169,7 +145,7 @@ nav a:not(.nav-cta):hover{opacity:.6}
 .faq details p{margin:.9rem 0 0;color:var(--muted);max-width:44rem}
 
 /* ---------- ENQUIRY ---------- */
-.contact{width:100%;padding:5rem max(5%,calc((100% - 76rem)/2));background:var(--tan);color:#fff}
+.contact{width:100%;padding:3.5rem max(5%,calc((100% - 76rem)/2));background:var(--tan);color:#fff}
 .contact .eyebrow{color:#f5d3a6}
 .contact-head{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:2.5rem}
 .contact h2{max-width:11ch}
@@ -184,7 +160,7 @@ input,select,textarea{width:100%;border:1px solid rgba(255,255,255,.6);border-ra
 select option{color:#2c241e;background:#fff}
 input::placeholder,textarea::placeholder{color:rgba(255,255,255,.7)}
 input:focus,select:focus,textarea:focus{border-color:#fff;background:rgba(255,255,255,.16)}
-textarea{min-height:9.5rem;resize:vertical;line-height:1.55}
+textarea{min-height:6rem;resize:vertical;line-height:1.55}
 .trap{position:absolute;left:-9999px;opacity:0}
 .submit-row{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:1.2rem;margin-top:.4rem}
 .submit{border:0;font-size:.85rem}
@@ -200,36 +176,31 @@ footer strong{color:var(--ink)}
 footer a{margin-left:1.2rem}
 
 /* ---------- RESPONSIVE ---------- */
-@media(max-width:1000px){
-  .services,.rep-grid{grid-template-columns:1fr}
-  .service{flex-direction:row}
-  .service img{width:38%;aspect-ratio:auto;height:auto;min-height:100%}
-  .performance-grid,.event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
 @media(max-width:850px){
   .menu-btn{display:block}
   nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:.5rem 5% 1.5rem;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(44,36,30,.12)}
   nav.open{display:flex}
   nav a{padding:1rem 0;border-bottom:1px solid var(--line);font-size:1rem}
   nav .nav-cta{margin-top:1rem;text-align:center;border:1px solid var(--brown)}
-  .split,.section-heading,.contact-head{grid-template-columns:1fr;gap:2rem}
-  .about-portrait{width:min(25rem,85%)}
+  .section-heading,.contact-head{grid-template-columns:1fr;gap:.8rem}
+  .split{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
   form{grid-template-columns:1fr}
   .field.full,.submit-row{grid-column:auto}
 }
 @media(max-width:600px){
   .site-header{height:72px}
   .brand-logo{height:46px}
-  .hero{min-height:calc(92svh - 72px)}
+  .hero{min-height:clamp(25rem,73svh,34rem)}
   .hero-image{object-position:58% center}
   .hero:after{background:linear-gradient(0deg,rgba(15,12,10,.82),rgba(15,12,10,.1) 78%)}
   .hero{align-items:flex-end}
   .hero h1{font-size:clamp(3rem,14vw,4.6rem)}
-  .section{padding:4.5rem 0}
-  .service{flex-direction:column}
-  .service img{width:100%;aspect-ratio:4/5;min-height:0}
-  .harp-grid,.event-grid,.feedback-grid,.performance-grid,.credentials{grid-template-columns:1fr}
-  .contact{padding-top:4rem;padding-bottom:4rem}
+  .services,.harp-grid,.feedback-grid,.split{grid-template-columns:1fr}
+  .service{display:grid;grid-template-columns:28% minmax(0,1fr)}
+  .service img{height:100%;aspect-ratio:auto}
+  .service-body{padding:1rem}
+  .performance-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+  .contact{padding-top:2.8rem;padding-bottom:2.8rem}
   footer a{margin:0 1.2rem 0 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -247,9 +218,9 @@ footer a{margin-left:1.2rem}
   <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mainNav"><span></span></button>
   <nav id="mainNav" aria-label="Main navigation">
     <a href="#videos">Listen</a>
+    <a href="#events">Gallery</a>
     <a href="#harps">The harps</a>
     <a href="#services">Your event</a>
-    <a href="#events">Performances</a>
     <a href="#about">About</a>
     <a class="nav-cta" href="#enquire">Check availability</a>
   </nav>
@@ -262,12 +233,12 @@ footer a{margin-left:1.2rem}
 <section class="hero">
   <img class="hero-image" src="images/hero-harpist.jpg" alt="Close-up of Michela Vella performing on pedal harp" fetchpriority="high">
   <div class="hero-copy">
-    <p class="eyebrow">Harpist in Malta · Weddings · Corporate · Productions</p>
-    <h1>Live harp music in Malta.</h1>
-    <p class="hero-lead">I’m Michela Vella, a classically trained harpist performing at weddings, private celebrations and corporate events across Malta. Choose pedal or lever harp, solo or with another musician.</p>
+    <p class="eyebrow">Malta</p>
+    <h1>Michela Vella, Harpist</h1>
+    <p class="hero-lead">I play pedal and lever harp for weddings, private celebrations and corporate events across Malta, either solo or with violin or cello.</p>
     <div class="hero-actions">
-      <a class="button button-light" href="#enquire">Check availability</a>
-      <a class="button button-ghost" href="#videos">Watch &amp; listen</a>
+      <a class="button button-light" href="#enquire">Check your date</a>
+      <a class="button button-ghost" href="#videos">Hear me play</a>
     </div>
     <p class="hero-credentials">Diploma in Harp Performance · Malta Youth Orchestra harpist</p>
   </div>
@@ -311,6 +282,57 @@ footer a{margin-left:1.2rem}
   </section>
 </div>
 
+<!-- GALLERY -->
+<section class="section" id="events">
+  <h2>Gallery</h2>
+  <div class="performance-grid">
+    <figure>
+      <img src="images/wedding-mass-harp.jpg" alt="Pedal harp at the altar for a wedding Mass in Malta" loading="lazy">
+      <figcaption>Wedding Mass</figcaption>
+    </figure>
+    <figure>
+      <img src="images/hotel-harpist.jpg" alt="Harp beside a limestone wall and fresh flowers" loading="lazy">
+      <figcaption>Garden setting</figcaption>
+    </figure>
+    <figure>
+      <img src="images/private-event-harp-cello.jpg" alt="Harp and cello performing together at a private event" loading="lazy">
+      <figcaption>Harp &amp; cello</figcaption>
+    </figure>
+    <figure>
+      <img src="images/phoenicia-harp-event.jpg" alt="Pedal harp at a hospitality reception" loading="lazy" style="object-position:70% center">
+      <figcaption>Reception</figcaption>
+    </figure>
+    <figure>
+      <img src="images/orchestral-harpist.jpg" alt="Michela Vella performing on concert harp with the Malta Youth Orchestra" loading="lazy" style="object-position:60% center">
+      <figcaption>Malta Youth Orchestra</figcaption>
+    </figure>
+    <figure>
+      <img src="images/harp-voice-church.jpg" alt="Harpist accompanying a singer in a church" loading="lazy" style="object-position:55% center">
+      <figcaption>Harp &amp; voice</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="feedback-wrap">
+  <section class="section" id="testimonials">
+    <h2>Kind words from clients</h2>
+    <div class="feedback-grid">
+      <figure>
+        <blockquote>“Thank you so so much for yesterday and for being so flexible.”</blockquote>
+        <figcaption>Leah Siha</figcaption>
+      </figure>
+      <figure>
+        <blockquote>“You played beautifully.”</blockquote>
+        <figcaption>Sarah Micallef</figcaption>
+      </figure>
+      <article class="feedback-note">
+        <p>Danica sent a kind thank-you message after the performance.</p>
+        <p class="feedback-name">Danica Vella Dingli</p>
+      </article>
+    </div>
+  </section>
+</div>
+
 <!-- HARPS -->
 <section class="section" id="harps">
   <div class="section-heading">
@@ -345,7 +367,7 @@ footer a{margin-left:1.2rem}
   <div class="section-heading">
     <div>
       <p class="eyebrow">Your event</p>
-      <h2>Music for every kind of occasion.</h2>
+      <h2>Music for your event</h2>
     </div>
     <p>Whether it is a ceremony, a drinks reception or a stage production, I will help you choose music that suits the setting and the moment.</p>
   </div>
@@ -399,143 +421,22 @@ footer a{margin-left:1.2rem}
   </div>
 </section>
 
-<!-- PERFORMANCES -->
-<section class="section" id="events">
-  <div class="section-heading">
-    <h2>Selected performances</h2>
-    <p>From wedding ceremonies and welcome drinks to orchestral concerts in Malta and Gozo.</p>
-  </div>
-  <div class="event-grid">
-    <article class="event-card">
-      <p class="event-type">Wedding ceremony</p>
-      <h3>Wedding Mass in Manikata</h3>
-      <p>Harp for a wedding Mass at the Old Church of St Joseph.</p>
-    </article>
-    <article class="event-card">
-      <p class="event-type">Reception</p>
-      <h3>The Xara Lodge</h3>
-      <p>Live harp for a reception at The Xara Lodge.</p>
-    </article>
-    <article class="event-card">
-      <p class="event-type">Hospitality</p>
-      <h3>Tauck welcome drinks</h3>
-      <p>Live harp on the Quadro Terrace at The Westin Dragonara Resort.</p>
-    </article>
-    <article class="event-card">
-      <p class="event-type">Malta Youth Orchestra</p>
-      <h3>Young Harmonies</h3>
-      <p>Orchestral harp at Teatru Manoel. The concert was produced by the Malta Philharmonic Orchestra.</p>
-      <a href="https://teatrumanoel.mt/event/young-harmonies/">Concert programme</a>
-    </article>
-    <article class="event-card">
-      <p class="event-type">Malta Concert Orchestra</p>
-      <h3>Notte Napoletana</h3>
-      <p>Orchestral harp at Pjazza Teatru Rjal under the direction of Dario Salvi.</p>
-    </article>
-    <article class="event-card">
-      <p class="event-type">Opera in Gozo</p>
-      <h3>Ewfonija Grand Operatic Concert</h3>
-      <p>Orchestral harp at Villa Fiorita, Marsalforn.</p>
-      <a href="https://www.eventbrite.com/e/the-ewfonija-grand-operatic-concert-tickets-1994827940068">Event programme</a>
-    </article>
-  </div>
-  <details class="performance-photos">
-    <summary>Browse performance photos</summary>
-  <div class="performance-grid">
-      <figure>
-        <img src="images/wedding-mass-harp.jpg" alt="Pedal harp arranged at the altar for a wedding Mass in Malta" loading="lazy">
-        <figcaption><strong>Wedding Mass</strong><span>Pedal harp · Ceremony</span><p>Pedal harp set beside the altar for a church wedding ceremony, surrounded by the couple’s floral arrangements.</p></figcaption>
-      </figure>
-  
-      <figure>
-        <img src="images/hotel-harpist.jpg" alt="Harp beside a limestone wall and fresh flowers" loading="lazy">
-        <figcaption><strong>Garden &amp; Venue Setting</strong><span>Harp · Floral styling</span><p>A harp set against Maltese limestone with fresh seasonal flowers.</p></figcaption>
-      </figure>
-  
-      <figure>
-        <img src="images/private-event-harp-cello.jpg" alt="Harp and cello performing together at a private event" loading="lazy">
-        <figcaption><strong>Private Event</strong><span>Harp &amp; cello · Live ensemble</span><p>Harp and cello performing together for an intimate private event.</p></figcaption>
-      </figure>
-  
-      <figure>
-        <img src="images/phoenicia-harp-event.jpg" alt="Pedal harp at a hospitality event" loading="lazy" style="object-position:70% center">
-        <figcaption><strong>Reception &amp; Hospitality</strong><span>Solo pedal harp</span><p>Solo pedal harp for guest arrival and background music at a formal hospitality event.</p></figcaption>
-      </figure>
-  
-      <figure>
-        <img src="images/orchestral-harpist.jpg" alt="Michela Vella performing on concert harp in an orchestral setting" loading="lazy" style="object-position:60% center">
-        <figcaption><strong>Orchestral Performance</strong><span>Malta Youth Orchestra</span><p>Concert harp in an orchestral setting as part of the Malta Youth Orchestra.</p></figcaption>
-      </figure>
-  
-      <figure>
-        <img src="images/harp-voice-church.jpg" alt="Harpist accompanying a singer in a church" loading="lazy" style="object-position:55% center">
-        <figcaption><strong>Harp &amp; Voice</strong><span>Church performance</span><p>Harp accompanying a vocalist in a church setting.</p></figcaption>
-      </figure>
-    </div>
-  </details>
-</section>
-
-<div class="feedback-wrap">
-  <section class="section" id="testimonials">
-    <h2>Kind words from clients</h2>
-    <div class="feedback-grid">
-      <figure>
-        <blockquote>“Thank you so so much for yesterday and for being so flexible.”</blockquote>
-        <figcaption>Client feedback</figcaption>
-      </figure>
-      <figure>
-        <blockquote>“You played beautifully.”</blockquote>
-        <figcaption>Client feedback</figcaption>
-      </figure>
-    </div>
-  </section>
-</div>
-
 <!-- ABOUT -->
-<section class="section split" id="about" style="padding-top:2rem">
-  <div class="about-title">
-    <p class="eyebrow">About me</p>
-    <h2>Music has always been part of my life.</h2>
-    <img class="about-portrait" src="images/harpist-portrait.jpg" alt="Michela Vella seated at the pedal harp" loading="lazy">
-  </div>
-
+<section class="section split" id="about">
+  <img class="about-portrait" src="images/harpist-portrait.jpg" alt="Michela Vella seated at the pedal harp" loading="lazy">
   <div class="about-copy">
-    <p>My journey with the harp began at age nine — a moment of quiet fascination that grew into a lifelong calling. Over the years, the harp has taken me from the practice room to concert halls, cathedrals, gardens and events across Malta.</p>
-    <p>In 2025, I received my Diploma in Harp Performance from the Malta School of Music, studying under Ms Caroline Muscat. I also hold a Diploma in Violin Performance, giving me experience performing from both sides of an ensemble.</p>
-    <p>I currently perform with the Malta Youth Orchestra as well as at weddings, private celebrations and corporate events. I play both pedal and Celtic harp, and enjoy creating programmes that combine classical music with familiar contemporary pieces.</p>
-    <p>My mechanical engineering research also took me back to the harp. I studied pedal movement and developed a prosthetic-foot concept for pedal harpists. I presented the research at an international engineering conference.</p>
-
-    <div class="credentials">
-      <div><small>Performance</small><strong>Diploma in Harp Performance</strong><span>Malta School of Music · 2025</span></div>
-      <div><small>Performance</small><strong>Diploma in Violin Performance</strong><span>2022</span></div>
-      <div><small>Orchestral</small><strong>Harpist</strong><span>Malta Youth Orchestra</span></div>
-      <div><small>Based in</small><strong>Malta</strong><span>Pedal &amp; Celtic harp</span></div>
-    </div>
+    <h2>About Michela</h2>
+    <p>I began playing harp at nine and now perform with the Malta Youth Orchestra as well as at weddings and events across Malta. I studied harp with Ms Caroline Muscat at the Malta School of Music and also trained as a violinist.</p>
+    <ul class="credentials">
+      <li><strong>Diploma in Harp Performance</strong> <span>Malta School of Music · 2025</span></li>
+      <li><strong>Diploma in Violin Performance</strong> <span>2022</span></li>
+    </ul>
   </div>
 </section>
-
-<!-- REPERTOIRE -->
-<div class="rep-wrap">
-  <section class="section">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">Repertoire</p>
-        <h2>Music you know and love.</h2>
-      </div>
-      <p>From timeless classical works to your favourite songs, arranged beautifully for harp. Have a particular piece in mind? Just ask.</p>
-    </div>
-    <div class="rep-grid">
-      <div><h3>Classical</h3><p>Timeless pieces for ceremonies, processionals and elegant dinners.</p></div>
-      <div><h3>Pop covers</h3><p>Familiar modern songs reimagined for harp, perfect for drinks receptions and cocktail hours.</p></div>
-      <div><h3>Film music</h3><p>Well-loved themes from the big screen, for a cinematic touch to your event.</p></div>
-    </div>
-  </section>
-</div>
 
 <!-- FAQ -->
 <section class="section" id="faq">
-  <p class="eyebrow">FAQs</p>
-  <h2>Good to know.</h2>
+  <h2>Booking FAQs</h2>
   <div class="faq">
     <details>
       <summary>How far in advance should I enquire?</summary>
@@ -544,14 +445,6 @@ footer a{margin-left:1.2rem}
     <details>
       <summary>Can I request specific songs?</summary>
       <p>Absolutely. We can build the programme together, from the processional to the last dance of the evening, mixing classical, pop and film music.</p>
-    </details>
-    <details>
-      <summary>Which harp do you play?</summary>
-      <p>I play <a href="#harps">pedal and lever harp</a> and can recommend one for your venue and music.</p>
-    </details>
-    <details>
-      <summary>Do you perform with other musicians?</summary>
-      <p>Yes. I offer solo harp, harp &amp; violin and harp &amp; cello, and can accompany singers.</p>
     </details>
     <details>
       <summary>How do I secure my date?</summary>
