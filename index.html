@@ -239,7 +239,6 @@ nav a:not(.nav-cta):hover{opacity:.6}
 .contact-head{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-bottom:2.5rem}
 .contact h2{max-width:11ch}
 .contact-head>div>p:not(.eyebrow){max-width:35rem;color:rgba(255,255,255,.9)}
-.direct-email{color:#fff;text-underline-offset:.25rem}
 form{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem 1.4rem}
 .field{display:flex;flex-direction:column;gap:.45rem;min-width:0}
 .field.full{grid-column:1/-1}
@@ -259,9 +258,11 @@ textarea{min-height:6rem;resize:vertical;line-height:1.55}
 .status.err{display:block;background:#fbe6e2;color:#7a1f12}
 
 /* ---------- FOOTER ---------- */
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1.2rem 2rem;width:min(90%,76rem);margin:auto;padding:2rem 0 3rem;color:var(--muted);font:.8rem var(--sans)}
-footer strong{color:var(--ink)}
-footer a{margin-left:1.2rem}
+.site-footer{background:var(--cream);border-top:1px solid var(--line);color:var(--muted);font:.875rem/1.5 var(--sans)}
+.site-footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem 1.5rem;width:min(90%,76rem);margin:auto;padding:.75rem 0}
+.footer-contacts{display:flex;flex-wrap:wrap;gap:.25rem 1.2rem;margin:0;padding:0;list-style:none}
+.footer-contacts a{display:inline-block;padding:.35rem 0;color:var(--brown);text-underline-offset:.2em;overflow-wrap:anywhere}
+.footer-contacts a:hover{color:var(--gold)}
 
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:850px){
@@ -290,7 +291,6 @@ footer a{margin-left:1.2rem}
   .service-body{padding:1rem}
   .performance-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
   .contact{padding-top:2.8rem;padding-bottom:2.8rem}
-  footer a{margin:0 1.2rem 0 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -590,7 +590,6 @@ footer a{margin-left:1.2rem}
     </div>
     <div>
       <p>Send me the details below and I’ll get back to you with my availability and the most suitable options for your event.</p>
-      <p>Prefer email? <a class="direct-email" href="mailto:michelavella.harp@gmail.com">michelavella.harp@gmail.com</a></p>
     </div>
   </div>
 
@@ -650,14 +649,16 @@ footer a{margin-left:1.2rem}
 </section>
 </main>
 
-<footer>
-  <div><strong>Michela Vella</strong> · Harpist · Malta</div>
-  <div>
-    <a href="mailto:michelavella.harp@gmail.com">Email</a>
-    <a href="https://www.instagram.com/michelavella.harpist/" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://www.youtube.com/@MichelaVellaHarp" target="_blank" rel="noopener">YouTube</a>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <ul class="footer-contacts" aria-label="Contact details">
+      <li><a href="mailto:michelavella.harp@gmail.com">michelavella.harp@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/michelavella.harpist/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.facebook.com/281219565078241/" target="_blank" rel="noopener">Facebook</a></li>
+      <li><a href="tel:+35699701797">+356 9970 1797</a></li>
+    </ul>
+    <span>© 2026 Michela Vella</span>
   </div>
-  <span>© 2026 Michela Vella</span>
 </footer>
 
 <script>
