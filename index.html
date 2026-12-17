@@ -16,7 +16,7 @@
 <style>
 /* ---------- GENERAL ---------- */
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:var(--header-height)}
 :root{
   --header-height:92px;
   --cream:#f6edde; --paper:#fbf7f0; --ink:#2c241e; --muted:#5f554c;
@@ -117,7 +117,7 @@ nav a:not(.nav-cta):hover{opacity:.6}
 .section-heading>p{max-width:32rem;margin-bottom:.4rem;color:var(--muted)}
 .services{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
 .service{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line)}
-.service img{aspect-ratio:16/10;object-fit:cover}
+.service img{aspect-ratio:16/10;object-fit:cover;min-width:0}
 .service-body{display:flex;flex-direction:column;flex:1;padding:1.6rem}
 .service h3{margin-bottom:.6rem;font-size:1.7rem;font-weight:400}
 .service p{color:var(--muted);font-size:.98rem}
@@ -310,21 +310,28 @@ textarea{min-height:6rem;resize:vertical;line-height:1.55}
   .video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .menu-btn{display:block}
   nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:.5rem 5% 1.5rem;background:var(--cream);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(44,36,30,.12)}
-  nav.open{display:flex}
+  nav.open{display:flex;max-height:calc(100dvh - var(--header-height));overflow-y:auto;overscroll-behavior-y:contain}
   nav a{padding:1rem 0;border-bottom:1px solid var(--line);font-size:1rem}
   nav .nav-cta{margin-top:1rem;text-align:center;border:1px solid var(--brown)}
   .section-heading,.contact-head{grid-template-columns:1fr;gap:.8rem}
+  .section-heading h2{max-width:none}
+  .services{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
   .split{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
   form{grid-template-columns:1fr}
   .field.full,.submit-row{grid-column:auto}
 }
+@media (min-width: 601px) and (max-width: 680px){
+  .services{grid-template-columns:minmax(0,1fr)}
+  .service img{aspect-ratio:16/9}
+}
 @media(max-width:600px){
   :root{--header-height:72px}
   .brand-logo{height:46px}
-  .services,.harp-grid,.split{grid-template-columns:1fr}
-  .service{display:grid;grid-template-columns:28% minmax(0,1fr)}
-  .service img{height:100%;aspect-ratio:auto}
-  .service-body{padding:1rem}
+  .services,.harp-grid,.split{grid-template-columns:minmax(0,1fr)}
+  .service img{aspect-ratio:4/3}
+  .service-body{padding:1.15rem}
+  .service p{font-size:1rem}
+  .service ul{font-size:.925rem}
   .performance-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
   .contact{padding-top:2.8rem;padding-bottom:2.8rem}
 }
