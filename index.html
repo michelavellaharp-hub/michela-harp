@@ -95,7 +95,8 @@ nav a:not(.nav-cta):hover{opacity:.6}
  
 /* ---------- VIDEOS ---------- */
 .videos-wrap{background:#241b15;color:#fff}
-.video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;margin-top:1.6rem}
+.video-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.1rem;margin-top:1.6rem}
+@media (max-width: 1050px){.video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .video-card{margin:0}
 .video{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat;overflow:hidden}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -383,6 +384,15 @@ textarea{min-height:6rem;resize:vertical;line-height:1.55}
         <div class="video-links">
           <a class="video-source" href="https://www.youtube.com/shorts/BIRB-ugFG3Q" target="_blank" rel="noopener" aria-label="Watch A Thousand Years on YouTube">Watch on YouTube</a>
           <a class="video-source" href="https://www.youtube.com/playlist?list=PLBPZRVr_CUbrK9j-WqjYwsbeyFwyo62Yf" target="_blank" rel="noopener">Harp &amp; cello playlist</a>
+        </div>
+      </figure>
+      <figure class="video-card">
+        <div class="video" data-yt="IeKyTCLWbrI">
+          <button class="video-play" type="button" aria-label="Play White Christmas"><i aria-hidden="true"></i></button>
+        </div>
+        <figcaption>White Christmas<span>Pedal harp solo · Irving Berlin</span></figcaption>
+        <div class="video-links">
+          <a class="video-source" href="https://www.youtube.com/watch?v=IeKyTCLWbrI&amp;list=PLBPZRVr_CUbr_thIGQ4kYv7hN2-Eos17H" target="_blank" rel="noopener" aria-label="Watch White Christmas on YouTube">Watch on YouTube</a>
         </div>
       </figure>
     </div>
