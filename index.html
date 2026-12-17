@@ -123,19 +123,16 @@ nav a:not(.nav-cta):hover{opacity:.6}
 .harp-option img{height:clamp(11rem,21vw,18rem);object-fit:cover;object-position:center 42%}
 .harp-option .lever-harp-photo{object-fit:contain;object-position:center;background:#e9dcc6}
 .harp-option>div{padding:1.6rem;flex:1;display:flex;flex-direction:column;align-items:flex-start}
-.harp-option h3,.duo-options h3{margin-bottom:.75rem;font-size:1.7rem;font-weight:400}
-.harp-option p,.harp-guidance,.duo-options p{color:var(--muted)}
+.harp-option h3{margin-bottom:.75rem;font-size:1.7rem;font-weight:400}
+.harp-option p,.harp-guidance{color:var(--muted)}
 .harp-option .button{margin-top:auto}
 .harp-guidance{margin:1.4rem 0 0}
-.duo-options{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);align-items:center;gap:clamp(1.25rem,4vw,2.5rem);margin-top:2rem;padding:1.5rem 0 0;border-top:1px solid var(--line)}
-.duo-options img{aspect-ratio:3/4;object-fit:cover}
 .service .wedding-photo{object-position:center 45%}
 .service .corporate-photo{object-position:32% center}
-.duo-options p{max-width:45rem;margin-bottom:0}
 .performance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem;margin-top:1.5rem}
 .performance-grid figure{margin:0}
 .performance-grid img{aspect-ratio:4/3;object-fit:cover}
-.performance-grid .courtyard-photo{object-fit:contain;background:#e9dcc6}
+.performance-grid .gallery-portrait{object-fit:contain;background:#e9dcc6}
 .performance-grid figcaption{padding:.55rem 0 0;color:var(--muted);font:.82rem/1.35 var(--sans)}
 .feedback-wrap {
   background: linear-gradient(115deg, var(--cream), #efe1cb);
@@ -293,8 +290,6 @@ textarea{min-height:6rem;resize:vertical;line-height:1.55}
   .services,.harp-grid,.split{grid-template-columns:1fr}
   .service{display:grid;grid-template-columns:28% minmax(0,1fr)}
   .service img{height:100%;aspect-ratio:auto}
-  .duo-options{grid-template-columns:minmax(0,1fr)}
-  .duo-options img{width:min(100%,11rem)}
   .service-body{padding:1rem}
   .performance-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
   .contact{padding-top:2.8rem;padding-bottom:2.8rem}
@@ -420,8 +415,8 @@ textarea{min-height:6rem;resize:vertical;line-height:1.55}
       <figcaption>Wedding Mass</figcaption>
     </figure>
     <figure>
-      <img class="courtyard-photo" src="images/lever-harp-wedding.jpg" alt="Pedal harp surrounded by candles in an outdoor wedding courtyard" loading="lazy">
-      <figcaption>Courtyard setting</figcaption>
+      <img class="gallery-portrait" src="images/harp-and-violin.webp" alt="Violin resting beside a pedal harp in a church" loading="lazy">
+      <figcaption>Harp &amp; violin</figcaption>
     </figure>
     <figure>
       <img src="images/private-event-harp-cello.jpg" alt="Harp and cello performing together at a private event" loading="lazy">
@@ -559,13 +554,6 @@ textarea{min-height:6rem;resize:vertical;line-height:1.55}
         <a class="button button-dark" href="#enquire" data-type="Production">Enquire about a production</a>
       </div>
     </article>
-  </div>
-  <div class="duo-options">
-    <img src="images/harp-and-violin.webp" alt="Violin resting beside a pedal harp in a church" loading="lazy" width="387" height="516">
-    <div>
-      <h3>Solo harp, duos and trios</h3>
-      <p>I’m always happy to collaborate with other musicians. If you have an instrumentalist or singer in mind, let me know and we can put together something that suits your event.</p>
-    </div>
   </div>
 </section>
 
