@@ -126,7 +126,10 @@ nav a:not(.nav-cta):hover{opacity:.6}
 .harp-option p,.harp-guidance,.duo-options p{color:var(--muted)}
 .harp-option .button{margin-top:auto}
 .harp-guidance{margin:1.4rem 0 0}
-.duo-options{margin-top:2rem;padding:1.5rem 0 0;border-top:1px solid var(--line)}
+.duo-options{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);align-items:center;gap:clamp(1.25rem,4vw,2.5rem);margin-top:2rem;padding:1.5rem 0 0;border-top:1px solid var(--line)}
+.duo-options img{aspect-ratio:3/4;object-fit:cover}
+.service .wedding-photo{object-position:center 45%}
+.service .corporate-photo{object-position:32% center}
 .duo-options p{max-width:45rem;margin-bottom:0}
 .performance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem;margin-top:1.5rem}
 .performance-grid figure{margin:0}
@@ -288,6 +291,8 @@ textarea{min-height:6rem;resize:vertical;line-height:1.55}
   .services,.harp-grid,.split{grid-template-columns:1fr}
   .service{display:grid;grid-template-columns:28% minmax(0,1fr)}
   .service img{height:100%;aspect-ratio:auto}
+  .duo-options{grid-template-columns:minmax(0,1fr)}
+  .duo-options img{width:min(100%,11rem)}
   .service-body{padding:1rem}
   .performance-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
   .contact{padding-top:2.8rem;padding-bottom:2.8rem}
@@ -502,7 +507,7 @@ textarea{min-height:6rem;resize:vertical;line-height:1.55}
 
   <div class="services">
     <article class="service">
-      <img src="images/lever-harp-wedding.jpg" alt="Harp beside a candlelit wedding dinner table in a Maltese courtyard" loading="lazy">
+      <img class="wedding-photo" src="images/palazzo-parisio-wedding.webp" alt="Pedal harp in the foreground at a civil wedding at Palazzo Parisio" loading="lazy">
       <div class="service-body">
         <h3>Weddings</h3>
         <p>Music that follows your day from the first guest arriving to the last toast.</p>
@@ -516,7 +521,7 @@ textarea{min-height:6rem;resize:vertical;line-height:1.55}
     </article>
 
     <article class="service">
-      <img src="images/formal-dinner-harp.jpg" alt="Harp playing in a grand historic hall during a formal dinner" loading="lazy" style="object-position:12% center">
+      <img class="corporate-photo" src="images/corporate-harp-performance.webp" alt="Michela performing on harp at a formal reception in a historic hall" loading="lazy">
       <div class="service-body">
         <h3>Corporate</h3>
         <p>Refined live music that sets the tone without competing with the conversation.</p>
@@ -544,8 +549,11 @@ textarea{min-height:6rem;resize:vertical;line-height:1.55}
     </article>
   </div>
   <div class="duo-options">
-    <h3>Solo harp and duos</h3>
-    <p>Book solo harp, harp &amp; violin or harp &amp; cello for your ceremony, drinks reception or dinner. If you have a singer in mind, ask about harp accompaniment.</p>
+    <img src="images/harp-and-violin.webp" alt="Violin resting beside a pedal harp in a church" loading="lazy" width="387" height="516">
+    <div>
+      <h3>Solo harp, duos and trios</h3>
+      <p>I’m always happy to collaborate with other musicians. If you have an instrumentalist or singer in mind, let me know and we can put together something that suits your event.</p>
+    </div>
   </div>
 </section>
 
