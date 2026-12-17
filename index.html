@@ -10,7 +10,7 @@
 <meta property="og:title" content="Michela Vella | Harpist in Malta">
 <meta property="og:description" content="Live harp music for weddings, corporate events and productions across Malta.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://michelavellaharp-hub.github.io/michela-harp/images/hero-harpist.jpg">
+<meta property="og:image" content="https://michelavellaharp-hub.github.io/michela-harp/images/phoenicia-harp-event.jpg">
 <meta property="og:url" content="https://michelavellaharp-hub.github.io/michela-harp/">
 
 <style>
@@ -61,56 +61,53 @@ nav a:not(.nav-cta):hover{opacity:.6}
 
 /* ---------- HERO ---------- */
 .hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-areas: "copy photo";
-  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
-  min-height: clamp(29rem, 72svh, 47rem);
-  background: linear-gradient(135deg, var(--paper), var(--cream));
+  align-items: end;
+  min-height: clamp(29rem, 73svh, 48rem);
+  background: #654931;
 }
-.hero-copy {
-  grid-area: copy;
-  align-self: center;
-  padding: clamp(2.5rem, 6vw, 5rem) clamp(1.75rem, 4vw, 4rem)
-    clamp(2.5rem, 6vw, 5rem) max(5vw, calc((100vw - 76rem) / 2));
-}
-.hero .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  margin-bottom: 1.15rem;
-}
-.hero .eyebrow::before {
-  width: 1.75rem;
-  height: 1px;
-  background: var(--gold);
-  content: '';
-}
-.hero h1 {
-  max-width: 9ch;
-  margin: 0 0 clamp(1.6rem, 3.5vw, 2.5rem);
-  color: var(--brown);
-  font-size: clamp(3.4rem, 6.5vw, 7rem);
-  font-weight: 400;
-  line-height: .96;
-  letter-spacing: -.045em;
-}
-.hero-actions {display: flex; flex-wrap: wrap; gap: .65rem}
-.hero-listen {border-color: var(--brown); color: var(--brown)}
-.hero-listen:hover {background: var(--cream)}
-.hero-photo {grid-area: photo; position: relative; min-width: 0}
 .hero-image {
   position: absolute;
   inset: 0;
   height: 100%;
   object-fit: cover;
-  object-position: 58% center;
+  object-position: center 54%;
+}
+.hero::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(30deg, rgba(42, 24, 15, .84), rgba(42, 24, 15, .27) 46%, transparent 68%);
+  content: '';
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  width: min(90%, 76rem);
+  margin: 0 auto;
+  padding-bottom: clamp(2.6rem, 7vw, 6rem);
+  color: #fff7e9;
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(3.2rem, 7.2vw, 7rem);
+  font-weight: 400;
+  line-height: .96;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  text-shadow: 0 2px 12px rgba(42, 24, 15, .4);
+}
+.hero-role {
+  margin: .65rem 0 0;
+  font: italic clamp(1.45rem, 2.4vw, 2rem)/1.2 var(--serif);
+  text-shadow: 0 2px 10px rgba(42, 24, 15, .5);
 }
 @media (max-width: 760px) {
-  .hero {grid-template-areas: "photo" "copy"; grid-template-columns: minmax(0, 1fr); min-height: 0}
-  .hero-photo {height: clamp(14rem, 60vw, 24rem)}
-  .hero-image {object-position: center 57%}
-  .hero-copy {padding: 2rem 5% 2.5rem}
-  .hero h1 {max-width: none; font-size: clamp(3rem, 10.5vw, 5rem)}
+  .hero {min-height: clamp(25rem, 71svh, 39rem)}
+  .hero-image {object-position: 63% center}
+  .hero::before {background: linear-gradient(to top, rgba(42, 24, 15, .86), rgba(42, 24, 15, .16) 52%, transparent 72%)}
 }
 
 /* ---------- SERVICES ---------- */
@@ -359,16 +356,10 @@ textarea{min-height:6rem;resize:vertical;line-height:1.55}
 
 <!-- HERO -->
 <section class="hero" aria-labelledby="hero-title">
+  <img class="hero-image" src="images/phoenicia-harp-event.jpg" alt="Michela Vella performing at the harp" fetchpriority="high">
   <div class="hero-copy">
-    <p class="eyebrow">Malta</p>
     <h1 id="hero-title">Michela Vella</h1>
-    <div class="hero-actions">
-      <a class="button button-dark" href="#enquire">Check availability</a>
-      <a class="button hero-listen" href="#videos">Hear me play</a>
-    </div>
-  </div>
-  <div class="hero-photo">
-    <img class="hero-image" src="images/hero-harpist.jpg" alt="Michela Vella performing at the harp" fetchpriority="high">
+    <p class="hero-role">Harpist</p>
   </div>
 </section>
 
