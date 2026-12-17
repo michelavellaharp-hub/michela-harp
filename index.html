@@ -19,7 +19,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 :root{
   --cream:#f6edde; --paper:#fbf7f0; --ink:#2c241e; --muted:#5f554c;
-  --gold:#8f5a1c; --gold-light:#f0c48d; --brown:#4a3428; --tan:#7a5430; --line:#d9ccbb;
+  --gold:#8f5a1c; --brown:#4a3428; --tan:#7a5430; --line:#d9ccbb;
   --serif:Georgia,'Times New Roman',serif; --sans:Arial,Helvetica,sans-serif;
 }
 body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--serif);-webkit-text-size-adjust:100%}
@@ -39,8 +39,6 @@ h2{margin-bottom:1.2rem;font-size:clamp(2.3rem,4.4vw,4.6rem);font-weight:400;lin
 .button-light:hover{background:#fff}
 .button-dark{background:var(--brown);color:#fff}
 .button-dark:hover{background:#2c1d14}
-.button-ghost{border-color:rgba(255,255,255,.7);color:#fff}
-.button-ghost:hover{background:rgba(255,255,255,.14)}
 .lead{max-width:36rem;color:var(--muted)}
 
 /* ---------- HEADER ---------- */
@@ -62,14 +60,58 @@ nav a:not(.nav-cta):hover{opacity:.6}
 .menu-btn[aria-expanded=true] span:after{top:0;transform:rotate(-45deg)}
 
 /* ---------- HERO ---------- */
-.hero{position:relative;min-height:clamp(29rem,72svh,48rem);display:flex;align-items:center;overflow:hidden;background:#161412}
-.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,12,10,.76) 0%,rgba(15,12,10,.45) 40%,rgba(15,12,10,.08) 72%)}
-.hero-copy{position:relative;z-index:2;width:min(90%,76rem);margin:0 auto;padding:3rem 0;color:#fff}
-.hero .eyebrow{color:var(--gold-light)}
-.hero h1{max-width:13ch;margin:0 0 1.4rem;font-size:clamp(3.6rem,6vw,6rem);font-weight:400;line-height:.95;letter-spacing:-.035em}
-.hero-lead{max-width:34rem;margin-bottom:2rem;color:rgba(255,255,255,.92);font-size:1.08rem}
-.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero {
+  display: grid;
+  grid-template-areas: "copy photo";
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  min-height: clamp(29rem, 72svh, 47rem);
+  background: linear-gradient(135deg, var(--paper), var(--cream));
+}
+.hero-copy {
+  grid-area: copy;
+  align-self: center;
+  padding: clamp(2.5rem, 6vw, 5rem) clamp(1.75rem, 4vw, 4rem)
+    clamp(2.5rem, 6vw, 5rem) max(5vw, calc((100vw - 76rem) / 2));
+}
+.hero .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1.15rem;
+}
+.hero .eyebrow::before {
+  width: 1.75rem;
+  height: 1px;
+  background: var(--gold);
+  content: '';
+}
+.hero h1 {
+  max-width: 9ch;
+  margin: 0 0 clamp(1.6rem, 3.5vw, 2.5rem);
+  color: var(--brown);
+  font-size: clamp(3.4rem, 6.5vw, 7rem);
+  font-weight: 400;
+  line-height: .96;
+  letter-spacing: -.045em;
+}
+.hero-actions {display: flex; flex-wrap: wrap; gap: .65rem}
+.hero-listen {border-color: var(--brown); color: var(--brown)}
+.hero-listen:hover {background: var(--cream)}
+.hero-photo {grid-area: photo; position: relative; min-width: 0}
+.hero-image {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% center;
+}
+@media (max-width: 760px) {
+  .hero {grid-template-areas: "photo" "copy"; grid-template-columns: minmax(0, 1fr); min-height: 0}
+  .hero-photo {height: clamp(14rem, 60vw, 24rem)}
+  .hero-image {object-position: center 57%}
+  .hero-copy {padding: 2rem 5% 2.5rem}
+  .hero h1 {max-width: none; font-size: clamp(3rem, 10.5vw, 5rem)}
+}
 
 /* ---------- SERVICES ---------- */
 .section-heading{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:2rem}
@@ -116,7 +158,6 @@ nav a:not(.nav-cta):hover{opacity:.6}
 .recording-list span{display:block;margin-top:.3rem;color:rgba(255,255,255,.75);font:.8rem/1.35 var(--sans)}
 
 /* ---------- HARPS AND PERFORMANCES ---------- */
-.hero-credentials{margin:1.35rem 0 0;color:#f7ead8;font:.86rem/1.5 var(--sans)}
 .video-source{display:inline-block;margin-top:.7rem;color:#f7ead8;font:.83rem var(--sans);text-underline-offset:.2em}
 .harp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
 .harp-option{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
@@ -282,11 +323,6 @@ textarea{min-height:6rem;resize:vertical;line-height:1.55}
 @media(max-width:600px){
   .site-header{height:72px}
   .brand-logo{height:46px}
-  .hero{min-height:clamp(25rem,73svh,34rem)}
-  .hero-image{object-position:58% center}
-  .hero:after{background:linear-gradient(0deg,rgba(15,12,10,.82),rgba(15,12,10,.1) 78%)}
-  .hero{align-items:flex-end}
-  .hero h1{font-size:clamp(3rem,14vw,4.6rem)}
   .services,.harp-grid,.split{grid-template-columns:1fr}
   .service{display:grid;grid-template-columns:28% minmax(0,1fr)}
   .service img{height:100%;aspect-ratio:auto}
@@ -322,17 +358,17 @@ textarea{min-height:6rem;resize:vertical;line-height:1.55}
 <span id="top"></span>
 
 <!-- HERO -->
-<section class="hero">
-  <img class="hero-image" src="images/hero-harpist.jpg" alt="Close-up of Michela Vella performing on pedal harp" fetchpriority="high">
+<section class="hero" aria-labelledby="hero-title">
   <div class="hero-copy">
     <p class="eyebrow">Malta</p>
-    <h1>Michela Vella, Harpist</h1>
-    <p class="hero-lead">I play pedal and lever harp for weddings, private celebrations and corporate events across Malta, either solo or with violin or cello.</p>
+    <h1 id="hero-title">Michela Vella</h1>
     <div class="hero-actions">
-      <a class="button button-light" href="#enquire">Check your date</a>
-      <a class="button button-ghost" href="#videos">Hear me play</a>
+      <a class="button button-dark" href="#enquire">Check availability</a>
+      <a class="button hero-listen" href="#videos">Hear me play</a>
     </div>
-    <p class="hero-credentials">Diploma in Harp Performance · Malta Youth Orchestra harpist</p>
+  </div>
+  <div class="hero-photo">
+    <img class="hero-image" src="images/hero-harpist.jpg" alt="Michela Vella performing at the harp" fetchpriority="high">
   </div>
 </section>
 
